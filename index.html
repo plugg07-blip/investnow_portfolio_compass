@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Portfolio Compass</title>
+<meta name="theme-color" content="#2b2b2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap">
+<style>
+@font-face{font-family:'DB Manothai';src:local('DB Manothai'),local('DB Manothai X'),url('fonts/DBManothai.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DB Manothai';font-weight:700;src:local('DB Manothai Bold'),local('DB Manothai X Bold'),url('fonts/DBManothai-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DB Helvethaica';src:local('DB Helvethaica'),local('DB Helvethaica X'),url('fonts/DBHelvethaica.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'TheSans';src:local('TheSans'),local('The Sans'),url('fonts/TheSans.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'TheSans';font-weight:700;src:local('TheSans Bold'),local('The Sans Bold'),url('fonts/TheSans-Bold.woff2') format('woff2');font-display:swap}
+:root{
+  --ink:#2b2b2b;--ink2:#353535;--ink3:#404040;--orange:#fbb034;--otx:#965210;--cyan:#2bc4d9;
+  --warm:#f7f4ef;--mrz:#eae6dd;--label:#6b6b6b;--hair:#8b8370;--muted:#b8afa0;--white:#fff;
+  --th:'TheSans','DB Manothai','IBM Plex Sans Thai',Tahoma,sans-serif;--th2:'TheSans','DB Helvethaica','IBM Plex Sans Thai',Tahoma,sans-serif;--en:'TheSans','IBM Plex Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--warm);color:var(--ink);font-family:var(--th);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:100%;max-width:480px;margin:0 auto;box-shadow:0 0 0 1px rgba(0,0,0,.04);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--ink);color:var(--white);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.12em}
+.brand span{color:var(--orange)}
+.hbtn{font-size:14px;color:var(--muted)}
+main{flex:1;padding:22px 20px 40px}
+.demo{background:var(--orange);color:var(--ink);font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.kick{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--otx)}
+.kick-th{font-size:14px;color:var(--label);margin-top:2px}
+h1{font-size:28px;font-weight:700;line-height:1.25;margin-top:10px}
+h2{font-size:22px;font-weight:700;line-height:1.3;margin-top:8px}
+.lead{font-size:16px;line-height:1.6;color:var(--label);margin-top:10px}
+.small{font-size:14px;color:var(--label);line-height:1.55}
+
+.hero{background:var(--ink);color:var(--white);margin:-22px -20px 22px;padding:26px 20px 28px}
+.hero .kick{color:var(--orange)}
+.hero .kick-th{color:var(--muted)}
+.hero .lead{color:var(--muted)}
+.note{margin-top:16px;border-top:1px solid #4a4a4a;padding-top:12px;font-size:13px;line-height:1.55;color:var(--muted)}
+
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--mrz);border-radius:10px;padding:16px;margin-top:12px;width:100%;text-align:left}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--orange);font-family:var(--en);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step.done .n{background:var(--orange);color:var(--ink)}
+.step .t{font-weight:600;font-size:16px}
+.step .w{font-size:13px;color:var(--otx);font-weight:600;font-family:var(--en);letter-spacing:.06em}
+.step .d{font-size:14px;color:var(--label);margin-top:3px;line-height:1.5}
+.step .go{margin-left:auto;align-self:center;font-size:14px;font-weight:600;color:var(--otx);white-space:nowrap}
+.link{display:block;margin-top:18px;font-size:16px;font-weight:600;color:var(--otx);text-decoration:underline;text-underline-offset:3px}
+
+.grp{margin-top:18px}
+.grp .gl{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--label)}
+.grp .gl span{font-family:var(--th);font-weight:500;letter-spacing:0;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--hair);background:var(--white);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:500;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--orange)}
+.chip.sm{font-size:14px;padding:8px 12px;min-height:38px}
+.picks{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.pick{display:block;text-align:left;background:var(--white);border:1.5px solid var(--hair);border-radius:12px;padding:12px 14px;min-height:64px}
+.pick .pn2{font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.pick .pn2 i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--hair);flex:none}
+.pick .hk{font-size:14px;color:var(--label);line-height:1.45;margin-top:3px}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.pick[aria-pressed="true"] .hk{color:var(--muted)}
+.pick[aria-pressed="true"] .pn2 i{background:var(--orange);border-color:var(--orange)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tags span{font-size:13px;font-weight:600;background:var(--mrz);color:var(--ink);border-radius:5px;padding:2px 7px}
+.pick[aria-pressed="true"] .tags span{background:#4a4a4a;color:var(--white)}
+.und{margin-top:4px}
+.und div{display:flex;gap:8px;font-size:16px;line-height:1.5;margin-top:3px}
+.und b{flex:none;min-width:92px;font-weight:600}
+.card.dark .und span{color:var(--muted)}
+
+.cta{display:block;width:100%;margin-top:26px;background:var(--orange);color:var(--ink);font-weight:700;font-size:16px;border-radius:10px;padding:15px;min-height:52px}
+.cta:disabled{opacity:.45}
+.ghost{display:block;width:100%;margin-top:10px;border:1.5px solid var(--ink);border-radius:10px;padding:13px;font-weight:600;font-size:16px}
+
+.prog{display:flex;gap:6px;margin-top:14px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--mrz)}
+.prog i.on{background:var(--orange)}
+.opt{display:block;width:100%;text-align:left;background:var(--white);border:1.5px solid var(--mrz);border-radius:10px;padding:15px 16px;margin-top:10px;font-size:16px;line-height:1.5;min-height:52px}
+.opt:active{border-color:var(--ink)}
+
+.card{background:var(--white);border:1px solid var(--mrz);border-radius:10px;padding:18px;margin-top:14px}
+.card.dark{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.card .pn{font-size:22px;font-weight:700}
+.card .pe{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--otx)}
+.card.dark .pe{color:var(--orange)}
+.row{margin-top:10px}
+.row .k{font-size:13px;font-weight:600;color:var(--label)}
+.card.dark .row .k{color:var(--muted)}
+.row .v{font-size:16px;line-height:1.5;margin-top:2px}
+.ask{margin-top:12px;background:rgba(251,176,52,.12);border-radius:8px;padding:12px;font-size:16px;line-height:1.5}
+.card.dark .ask{background:#3d3528;color:var(--white)}
+.booth{display:inline-block;margin-top:12px;background:var(--orange);color:var(--ink);font-weight:700;font-size:14px;border-radius:6px;padding:6px 10px}
+
+.sec{margin-top:28px}
+.live{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--label);margin-top:4px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2a9d55;display:inline-block}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dn{background:#fff;border:1px solid #e5e0d6;border-radius:14px;padding:10px 6px 9px;text-align:center;position:relative}
+.dn.m{background:var(--ink);border-color:var(--ink);color:#fff}
+.dn svg{width:84px;height:84px;display:block;margin:2px auto 0}
+.dn .pv{font-size:20px;font-weight:800;fill:currentColor}
+.dn.m .pv{fill:var(--orange)}
+.dn .nm{font-size:16px;font-weight:700;margin-top:4px}
+.dn .hm{font-size:13px;line-height:1.3;opacity:.8;margin-top:2px;min-height:16px}
+.dn .bd{display:inline-block;font-size:13px;font-weight:800;background:var(--orange);color:var(--ink);border-radius:20px;padding:1px 7px;margin-top:4px}
+.dn .bd.o{background:transparent;color:transparent}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tl{background:#fff;border:1px solid #e5e0d6;border-radius:14px;padding:12px 12px 11px;position:relative}
+.tl.m{background:var(--ink);border-color:var(--ink);color:#fff}
+.tl .t1{font-size:16px;font-weight:700}
+.tl .bd{position:absolute;top:10px;right:10px;font-size:13px;font-weight:800;background:var(--orange);color:var(--ink);border-radius:20px;padding:2px 7px}
+.tl .big{font-size:26px;font-weight:800;line-height:1;margin-top:10px}
+.tl.m .big{color:var(--orange)}
+.tl .big small{font-size:13px;font-weight:600;margin-left:3px;opacity:.75}
+.dots{display:flex;gap:3px;margin-top:9px}
+.dots i{flex:1;height:7px;border-radius:4px;background:#e9e4da;overflow:hidden;position:relative}
+.tl.m .dots i{background:#4a4a4a}
+.dots i b{position:absolute;inset:0 auto 0 0;background:#9a9286;border-radius:4px}
+.tl.m .dots i b{background:var(--orange)}
+.tl .pp{font-size:13px;opacity:.7;margin-top:6px}
+.sumline{background:#fff;border-left:4px solid var(--orange);border-radius:8px;padding:10px 12px;font-size:16px;margin-top:12px;line-height:1.5}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cmp div{background:#fff;border:1px solid var(--line,#e5e0d6);border-radius:12px;padding:12px;text-align:center}
+.cmp div.y{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmp b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.cmp div.y b{color:var(--orange)}
+.cmp span{font-size:13px;opacity:.8}
+.vgrp{margin-top:18px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.vgrp small{font-weight:400;opacity:.7;margin-left:6px}
+.vrow{display:grid;grid-template-columns:22px 1fr 48px;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--mrz)}
+.vrow .ck{width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:800}
+.vrow .ck.o{background:transparent;border:1.5px solid #c9c2b5}
+.vrow .nm{font-size:16px;font-weight:600}
+.vrow .tr{height:8px;background:var(--mrz);border-radius:4px;margin-top:5px;overflow:hidden}
+.vrow .fi{height:100%;border-radius:4px;background:var(--orange);transition:width .6s}
+.vrow.no .fi{background:#9a9286}
+.vrow .pc{text-align:right;font-size:18px;font-weight:800}
+.vrow.no .pc{color:#6b655c;font-weight:700}
+.capt{font-size:13px;opacity:.75;margin-top:4px}
+.bars{margin-top:12px}
+.bar{margin-top:10px}
+.bar .bl{display:flex;justify-content:space-between;font-size:16px}
+.bar .bl b{font-weight:600}
+.bar .bl .me{font-size:13px;font-weight:700;color:var(--otx);margin-left:6px}
+.bar .tr{height:10px;background:var(--mrz);border-radius:5px;margin-top:5px;overflow:hidden}
+.bar .fi{height:100%;background:var(--ink);border-radius:5px;transition:width .6s}
+.bar.mine .fi{background:var(--orange)}
+.bar .tr2{height:10px;background:var(--mrz);border-radius:5px;margin-top:3px;overflow:hidden}
+.bar .fi2{height:100%;background:var(--orange);border-radius:5px;transition:width .6s}
+.gets{background:var(--white);border:1px solid var(--mrz);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.gets .h{font-size:16px;font-weight:700}
+.gets ol{margin:8px 0 0;padding-left:20px;font-size:16px;line-height:1.55}
+.gets li{margin-top:4px}
+.pk{background:var(--white);border:1.5px solid var(--mrz);border-radius:12px;padding:12px 14px}
+.pk.use{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--orange)}
+.pk.aw{border-color:var(--orange)}
+.pk .pn2{font-size:16px;font-weight:700}
+.pk .hk{display:block;font-size:14px;color:var(--label);line-height:1.45;margin-top:3px}
+.pk .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pk .tags span{font-size:13px;background:var(--mrz);border-radius:4px;padding:2px 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.seg button{border:1.5px solid var(--hair);background:var(--white);border-radius:999px;padding:8px 6px;font-size:14px;font-weight:600;min-height:42px;line-height:1.25}
+.seg button.u[aria-pressed="true"]{background:var(--ink);color:var(--orange);border-color:var(--ink)}
+.seg button.a[aria-pressed="true"]{background:#fff4dd;color:var(--ink);border-color:var(--orange)}
+.why{background:rgba(251,176,52,.12);border-left:3px solid var(--orange);border-radius:8px;padding:10px 12px;margin-top:12px}
+.why .k{font-size:13px;font-weight:700;color:var(--orange)}
+.why p{font-size:16px;line-height:1.5;margin-top:4px}
+.why .ft{font-weight:600}
+.dn .aw{font-size:13px;color:var(--otx);margin-top:2px}
+.stp{margin-top:22px;font-size:16px;font-weight:700}
+.stp span{font-weight:400;font-size:14px;color:var(--label);margin-left:6px}
+.pps{display:grid;gap:8px;margin-top:10px}
+.ppk{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--white);border:1.5px solid var(--mrz);border-radius:12px;padding:12px 14px;width:100%}
+.ppk .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--hair);display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+.ppk[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.ppk[aria-pressed="true"] .ck{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.ppk .tx b{font-size:16px}
+.ppk .tx em{font-style:normal;font-size:13px;font-weight:700;background:var(--orange);color:var(--ink);border-radius:20px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.ppk .tx small{display:block;font-size:14px;color:var(--label);margin-top:2px;line-height:1.45}
+.ppk[aria-pressed="true"] .tx small{color:var(--muted)}
+.pc2{background:var(--white);border:1.5px solid var(--ink);border-radius:12px;padding:14px;margin-top:10px}
+.pc2 .pn{font-size:18px;font-weight:700}
+.pc2 .q{font-size:14px;font-weight:600;color:var(--label);margin-top:12px}
+.g2,.g3{display:grid;gap:6px;margin-top:6px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g2 button,.g3 button{border:1.5px solid var(--hair);background:var(--white);border-radius:10px;padding:10px 6px;font-size:16px;font-weight:600;min-height:50px;line-height:1.3}
+.g2 button[aria-pressed="true"],.g3 button[aria-pressed="true"]{background:var(--ink);color:var(--orange);border-color:var(--ink)}
+.pc2 .hint{font-size:13px;color:var(--label);margin-top:10px;line-height:1.5}
+.pc2 .sent{margin-top:10px;background:var(--warm);border-radius:8px;padding:10px 12px;font-size:16px;line-height:1.5}
+#sendPlan{position:sticky;bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qh{display:flex;align-items:center;gap:12px;margin-top:18px}
+.qh .bi{width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--orange);display:grid;place-items:center;flex:none}
+.qh .bi .ic{width:30px;height:30px}
+.qh h2{font-size:21px;line-height:1.35}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:var(--white);border:1.5px solid var(--mrz);border-radius:14px;padding:14px 12px;min-height:112px;font-size:16px;font-weight:600;line-height:1.4}
+.qa .ib{width:36px;height:36px;border-radius:10px;background:var(--warm);display:grid;place-items:center;color:var(--ink)}
+.qa:active,.qa:focus-visible{border-color:var(--ink)}
+.qa:active .ib{background:var(--orange)}
+.rc{background:var(--ink);color:var(--white);border-radius:14px;padding:16px;margin-top:14px}
+.rc .hd{display:flex;align-items:center;gap:12px}
+.rc .hd .bi{width:48px;height:48px;border-radius:12px;background:var(--orange);color:var(--ink);display:grid;place-items:center;flex:none}
+.rc .hd .bi .ic{width:28px;height:28px}
+.rc .pe{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--orange)}
+.rc .pn{font-size:22px;font-weight:700;line-height:1.1}
+.rc .hk{font-size:16px;font-weight:600;margin-top:12px;line-height:1.45}
+.rc .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.rc .tags span{font-size:13px;color:#eee;background:#4a4a4a;border-radius:4px;padding:2px 7px}
+.rc .wy{margin-top:12px;font-size:13px;color:var(--muted)}
+.rc .wy b{display:inline-block;background:rgba(251,176,52,.16);color:var(--orange);border-radius:999px;padding:3px 10px;margin:4px 4px 0 0;font-size:13px;font-weight:600}
+.rc .fx{margin-top:12px;border-top:1px solid #444}
+.rc .fx div{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #444;font-size:16px;line-height:1.4}
+.rc .fx .ic{width:20px;height:20px;color:var(--orange)}
+.rc .fx .w .ic{color:#e8b86a}
+.rc .fx span small{display:block;font-size:13px;color:var(--muted)}
+.rc .ask2{display:flex;gap:10px;align-items:flex-start;background:#3d3528;border-radius:10px;padding:11px 12px;margin-top:12px;font-size:16px;line-height:1.45}
+.rc .ask2 .ic{color:var(--orange);margin-top:1px}
+.rc details{margin-top:10px;font-size:14px;color:var(--muted)}
+.rc summary{cursor:pointer;font-weight:600;color:var(--white);padding:4px 0}
+.rc details p{margin-top:6px;line-height:1.5}
+.rc.lt{background:var(--white);color:var(--ink);border:1px solid var(--mrz)}
+.rc.lt .pe{color:var(--otx)}
+.rc.lt .tags span{background:var(--mrz);color:var(--ink)}
+.rc.lt .fx{border-top-color:var(--mrz)}
+.rc.lt .fx div{border-bottom-color:var(--mrz)}
+.rc.lt .fx .ic{color:var(--otx)}
+.rc.lt .fx span small{color:var(--label)}
+.rc.lt .ask2{background:var(--warm)}
+.rc.lt .ask2 .ic{color:var(--otx)}
+.rc.lt details{color:var(--label)}
+.rc.lt summary{color:var(--ink)}
+.lg2{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--otx);margin-top:24px}
+.lg2 span{font-family:var(--th);font-weight:500;letter-spacing:0;color:var(--label)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--label);margin-top:10px}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--ink)}
+.legend span.o::before{background:var(--orange)}
+.big{font-size:40px;font-weight:700;line-height:1;font-family:var(--en)}
+
+.forms{margin-top:28px;border-top:1px dashed var(--hair);padding-top:18px}
+.forms iframe{width:100%;height:560px;border:1px solid var(--mrz);border-radius:10px;background:var(--white);margin-top:10px}
+
+.pl{border-left:4px solid var(--orange);background:var(--white);border-radius:0 10px 10px 0;padding:14px 16px;margin-top:12px}
+.pl .pn{font-size:18px;font-weight:700}
+.pl .sub{font-size:14px;color:var(--label);margin-top:6px;line-height:1.55}
+.pl .pr{font-size:14px;margin-top:8px;color:var(--otx);font-weight:600;line-height:1.5}
+.fld{margin-top:12px}
+.fld .k{font-size:13px;font-weight:600;color:var(--label)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.foot{font-size:13px;color:var(--label);text-align:center;padding:18px 20px 28px;line-height:1.6}
+/* ===== UI v2: fintech style ===== */
+header{background:var(--warm);color:var(--ink);padding:14px 20px;gap:12px;justify-content:flex-start}
+.brand span{color:var(--otx)}
+.hdate{margin-left:auto;font-size:13px;font-weight:600;background:var(--ink);color:var(--orange);border-radius:999px;padding:4px 12px}
+.hbtn{width:40px;height:40px;border-radius:12px;background:var(--white);display:grid;place-items:center;color:var(--ink)}
+.hbtn[hidden]{display:none}
+main{padding:18px 20px 40px}
+.kick{font-size:13px;letter-spacing:.1em}
+h2{font-size:24px;margin-top:6px}
+.lead{font-size:16px;margin-top:6px;line-height:1.55}
+.cta{border-radius:12px;margin-top:20px}
+.cta:disabled{opacity:1;background:var(--mrz);color:var(--label)}
+.ghost{border-radius:12px;background:var(--white)}
+.hi{color:var(--label);font-size:16px;margin-top:4px}
+.it{width:44px;height:44px;border-radius:12px;background:var(--warm);display:grid;place-items:center;flex:none;color:var(--ink)}
+.it.o{background:var(--orange)}.it.d{background:var(--ink);color:var(--orange)}.it.g{background:var(--mrz)}
+.it.s{width:36px;height:36px;border-radius:10px}
+.pc3{background:var(--ink);color:var(--white);border-radius:12px;padding:20px;margin-top:18px}
+.pc3 .r{display:flex;align-items:center;gap:16px}
+.pc3 .r small{display:block;font-size:13px;color:var(--muted)}
+.pc3 .r b{display:block;font-size:17px;line-height:1.4;margin-top:2px}
+.pc3 .cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
+.pc3 .gl{margin-top:14px;padding-top:12px;border-top:1px solid #4a4a4a;font-size:14px;color:var(--muted);line-height:1.6}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-top:24px;font-size:16px;font-weight:700}
+.sh button{font-size:14px;font-weight:600;color:var(--otx)}
+.srow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--white);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;margin-top:10px}
+.srow.nx{border-color:var(--ink)}
+.srow .tx{flex:1;min-width:0}.srow .tx b{display:block;font-size:16px;font-weight:600}.srow .tx small{display:block;font-size:14px;color:var(--label)}
+.srow .st{font-size:13px;font-weight:600;color:var(--label);white-space:nowrap}
+.srow .st.ok{color:var(--otx)}.srow .st.go{font-weight:700;color:var(--ink);background:rgba(251,176,52,.14);border-radius:999px;padding:4px 10px}
+.hs{display:flex;gap:10px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+.hs button{flex:none;width:132px;text-align:left;background:var(--white);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.hs b{font-size:16px}.hs small{font-size:13px;line-height:1.4;color:var(--label)}
+.priv{display:flex;gap:10px;align-items:flex-start;background:var(--mrz);border-radius:12px;padding:12px 14px;margin-top:22px;font-size:13px;line-height:1.5;color:#4a4a4a}
+.pk{border:1.5px solid transparent;border-radius:12px;padding:14px}
+.pk.use{border-color:var(--ink);box-shadow:none}.pk.aw{border-color:var(--orange)}
+.pkh{display:flex;gap:12px;align-items:center}.pkh b{display:block;font-size:16px}.pkh small{display:block;font-size:14px;color:var(--label);line-height:1.45}
+.pk.use .pkh .it{background:var(--orange)}
+.seg button{min-height:44px}
+.seg button.a[aria-pressed="true"]{background:rgba(251,176,52,.14);border-color:var(--otx)}
+.grp{margin-top:16px}
+.stc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stc div{background:var(--white);border-radius:12px;padding:16px}
+.stc div.y{background:var(--ink);color:var(--white)}
+.stc small{display:block;font-size:13px;color:var(--label)}.stc div.y small{color:var(--muted)}
+.stc b{display:block;font-family:var(--en);font-size:34px;line-height:1;margin-top:6px}.stc div.y b{color:var(--orange)}
+.stc b span{font-family:var(--th);font-size:16px;margin-left:4px;color:var(--ink)}.stc div.y b span{color:var(--white)}
+.lc{background:var(--white);border-radius:12px;padding:4px 16px;margin-top:12px}
+.lc>p{font-size:14px;font-weight:700;margin:12px 0 2px}
+.lr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--mrz)}
+.lc>p+.lr{border-top:0}
+.lr .tx{flex:1;min-width:0}.lr .tx b{display:block;font-size:16px;font-weight:600}.lr .tx small{display:block;font-size:14px;color:var(--label);line-height:1.4}
+.lr .pv{font-family:var(--en);font-size:18px;font-weight:700}
+.lr em{font-style:normal;font-size:13px;font-weight:700;background:rgba(251,176,52,.14);border-radius:999px;padding:2px 8px;margin-left:6px}
+.qtop{display:flex;align-items:center;gap:12px;margin-top:6px}
+.qtop .bar0{flex:1;height:8px;border-radius:4px;background:var(--mrz);overflow:hidden}.qtop .bar0 i{display:block;height:100%;background:var(--orange);border-radius:4px}
+.qtop b{font-family:var(--en);font-size:14px}
+.qcard{background:var(--ink);color:var(--white);border-radius:12px;padding:22px 20px;margin-top:16px}
+.qcard .it{width:56px;height:56px;border-radius:14px}.qcard .it .ic{width:30px;height:30px}
+.qcard small{display:block;font-family:var(--en);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-top:14px}
+.qcard h1{font-weight:700;font-size:23px;line-height:1.35;margin-top:6px}
+.qg{gap:10px;margin-top:12px}
+.qa{border:1.5px solid transparent;border-radius:12px;padding:16px 14px;min-height:132px;gap:12px}
+.qa .ib{width:40px;height:40px}
+.rc{background:var(--white);color:var(--ink);border:0;border-radius:12px;padding:16px;margin-top:12px}
+.rc .hd .bi{width:48px;height:48px}
+.rc .hd .tx{flex:1;min-width:0}.rc .hd .tx b{display:block;font-size:19px}.rc .hd .tx small{display:block;font-size:14px;color:var(--label);line-height:1.4}
+.rc .pill{font-size:13px;font-weight:700;background:var(--ink);color:var(--orange);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.rc .tags span{background:var(--mrz);color:var(--ink)}
+.rc .wy{background:rgba(251,176,52,.08);border-radius:10px;padding:10px 12px;color:var(--label)}
+.rc .wy b{background:var(--white);color:var(--ink)}
+.rc .fx{border-top:0;margin-top:8px}
+.rc .fx div{border-bottom:0;border-top:1px solid var(--mrz)}
+.rc .fx .ic,.rc .fx .w .ic{color:var(--otx)}
+.rc .fx span small{color:var(--label)}
+.rc .ask2{background:var(--ink);color:var(--white)}
+.rc .ask2 .ic{color:var(--orange)}
+.rc details{color:var(--label)}.rc summary{color:var(--ink)}
+.sec .bars,.sec #rv{margin-top:12px}
+.sec .bars{background:var(--white);border-radius:12px;padding:4px 16px 14px}
+.chips .chip{display:inline-flex;align-items:center;gap:6px}
+.pc2{border:0;padding:16px}
+.pc2 .hdr{display:flex;align-items:center;gap:10px}
+.pc2 .sent{background:rgba(251,176,52,.08)}
+.pl{border-left:0;border-radius:12px;padding:16px}
+.chip .ic{width:16px;height:16px}
+.small,.lead,.hi,.capt,.live,.srow small,.lr small,.pkh small,.hs small,.priv,.tags span,.rc .hd .tx small,.rc .fx span small,.rc details,.pc2 .hint,.stc small,footer,.qa,.pc3 small,.pc3 .gl{font-family:var(--th2)}
+.hlogo{height:22px;width:auto;display:block}
+.appk{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.12em}.appk span{color:var(--otx)}
+.hbtn{flex:none;width:44px;height:44px}
+.hlogo{min-width:0;max-width:46vw;height:auto;max-height:22px;flex:0 1 auto;object-fit:contain}
+.hdate{flex:none}
+.sh button{min-height:44px;padding:0 4px;margin-right:-4px}
+.rc summary{padding:12px 0;min-height:44px}
+.link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+button,a,summary{-webkit-tap-highlight-color:rgba(251,176,52,.25);touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.appk{font-size:24px;letter-spacing:.08em;line-height:1.2}
+.rst{position:fixed;z-index:6;left:max(16px,calc(50% - 224px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;border-radius:999px;background:var(--white);color:var(--ink);border:1.5px solid var(--mrz);font-size:16px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.rst .ic{width:18px;height:18px}
+.rst.arm{background:var(--ink);color:var(--orange);border-color:var(--ink)}
+.rst[hidden]{display:none}
+main{padding-bottom:88px}
+.vh{background:var(--ink);color:var(--white);border-radius:12px;padding:18px;margin-top:4px}
+.vh .r{display:flex;align-items:center;gap:12px}
+.vh .r small{display:block;font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--orange)}
+.vh .r b{display:block;font-size:19px;line-height:1.3;margin-top:2px}
+.vh .cnt{margin-left:auto;font-family:var(--en);font-size:14px;color:var(--muted);white-space:nowrap}.vh .cnt b{display:inline;font-size:22px;color:var(--orange)}
+.vh>p{font-size:16px;color:var(--muted);margin-top:12px;line-height:1.5;font-family:var(--th2)}
+.vh .lgd{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vh .lgd span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;border-radius:999px;padding:5px 12px}
+.vh .lgd .ic{width:16px;height:16px}
+.vh .lgd .u{background:var(--orange);color:var(--ink)}.vh .lgd .a{background:rgba(251,176,52,.16);color:var(--orange)}
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button .ic{width:16px;height:16px}
+.seg button.u[aria-pressed="true"]{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.pk.use{border-color:var(--orange)}.pk.use .pkh .it{background:var(--orange)}
+.pk.aw .pkh .it{background:rgba(251,176,52,.18)}
+#sendVote{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.lc>p{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lc>p span{font-size:13px;font-weight:600;color:var(--label);white-space:nowrap}
+.pc2 .hdr .rl,.pl2 .hdr .rl{margin-left:auto;font-size:13px;font-weight:700;background:var(--ink);color:var(--orange);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.bn{background:rgba(251,176,52,.10);border-radius:10px;padding:10px 12px;margin-top:10px}
+.bn p{font-size:13px;font-weight:700;color:var(--otx);margin-bottom:4px}
+.bn div,.bi2{display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:1.45;margin-top:4px}
+.bn .ic,.bi2 .ic{width:18px;height:18px;color:var(--otx);flex:none;margin-top:1px}
+.psum{background:var(--ink);color:var(--white);border-radius:12px;padding:16px;margin-top:14px}
+.psum p{font-size:14px;color:var(--muted)}
+.psum div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.psum span{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:var(--ink);font-size:14px;font-weight:700;border-radius:999px;padding:5px 12px}
+.psum .ic{width:16px;height:16px}
+.pl2{background:var(--white);border-radius:12px;padding:16px;margin-top:12px}
+.pl2 .hdr{display:flex;align-items:center;gap:10px}.pl2 .pn{font-size:18px;font-weight:700}
+.pl2 .lb{font-size:13px;font-weight:700;color:var(--otx);margin-top:12px}
+.pl2 .nx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pl2 .nx span{background:var(--warm);border-radius:10px;padding:8px 10px;font-size:16px;font-weight:600}
+.pl2 .nx small{display:block;font-size:13px;font-weight:400;color:var(--label)}
+.pl2 .pr{font-size:14px;margin-top:10px;color:var(--label);line-height:1.5}
+.pl3{background:var(--white);border-radius:14px;padding:18px;margin-top:14px}
+.pl3 .hd{display:flex;align-items:center;gap:12px}
+.pl3 .hd .it{width:48px;height:48px;border-radius:12px;flex:none}.pl3 .hd .it .ic{width:26px;height:26px}
+.pl3 .pn{font-size:22px;font-weight:700;line-height:1.2}
+.pl3 .rl{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:var(--ink);color:var(--orange);border-radius:999px;padding:3px 10px}
+.pl3 .bx{background:rgba(251,176,52,.14);border-radius:12px;padding:12px 14px;margin-top:14px}
+.pl3 .lb{font-size:13px;font-weight:700;color:var(--otx);margin-bottom:2px}
+.bi3{display:flex;gap:10px;align-items:flex-start;font-size:16px;font-weight:600;line-height:1.45;margin-top:8px}
+.bi3 .ic{width:20px;height:20px;color:var(--otx);flex:none;margin-top:2px}
+.pl3 .mt{font-size:14px;margin-top:12px;color:var(--label)}
+.pl3 .pr{font-size:14px;margin-top:4px;color:var(--label);line-height:1.5}
+.nb{display:flex;gap:10px;align-items:flex-start;border:1.5px dashed var(--hair);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:16px;line-height:1.5}
+.nb b{display:block}.nb .ic{flex:none;color:var(--otx);margin-top:2px}
+
+/* a11y fixes */
+h1.ttl{font-size:24px;font-weight:700;line-height:1.3;margin-top:6px}
+h1.appk{font-weight:700}
+.rc.lt .ask2{color:var(--ink)}
+.bar .fi2{box-shadow:inset 0 0 0 1px #965210}
+.legend span.o::before{box-shadow:inset 0 0 0 1px #965210}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.cta:focus-visible,.vh :focus-visible,.psum :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 6px var(--orange)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.vth{display:block;font-style:normal;font-size:14px;color:var(--muted);margin-top:2px;font-weight:400}
+.rc .fw{margin-top:12px;font-size:16px;line-height:1.5;border-left:3px solid var(--orange);padding-left:10px}
+.rc .fw b{display:block;font-size:13px;color:var(--otx);font-weight:700}
+.rc.lt .fw b{color:var(--otx)}
+.pl3 .fs{display:flex;gap:10px;align-items:flex-start;background:var(--ink);color:var(--white);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:16px;line-height:1.5}
+.pl3 .fs b{display:block;font-size:13px;color:var(--orange)}
+.pl3 .fs .ic{color:var(--orange);flex:none;margin-top:3px}
+.picks .pk{margin-top:0}.grp{margin-top:10px}.picks{margin-top:0}
+.rc .pu{display:flex;gap:10px;align-items:flex-start;background:var(--orange);color:var(--ink);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.5;font-weight:600}
+.rc .pu b{display:block;font-size:13px;font-weight:700;letter-spacing:.02em}
+.rc .pu .ic{flex:none;width:20px;height:20px;margin-top:2px}
+
+/* Step 2 knowledge quiz */
+.lg3{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.la{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:16px;line-height:1.45;background:var(--white);border:1.5px solid var(--mrz);border-radius:14px;padding:14px 16px;min-height:56px;color:var(--ink);cursor:pointer}
+.la .lk{flex:none;width:30px;height:30px;border-radius:50%;background:var(--warm);display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:14px}
+.la>span:nth-child(2){flex:1}
+.la .ic{flex:none;width:22px;height:22px}
+.la.ok{border-color:#2a7a45;background:#eaf6ee}.la.ok .lk{background:#2a7a45;color:#fff}
+.la.no{border-color:#b3261e;background:#fdecea}.la.no .lk{background:#b3261e;color:#fff}
+.la.dim{opacity:.55}
+.la:disabled{cursor:default}
+.fb{margin-top:14px;background:var(--ink);color:var(--white);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55}
+.fb b{display:block;font-size:16px;color:#ff9b8f;margin-bottom:4px}.fb.ok b{color:var(--orange)}
+.lrc{background:var(--white);border-radius:14px;padding:16px;margin-top:12px}
+.lrc .lq{display:flex;gap:10px;font-weight:700;font-size:16px;line-height:1.45}
+.lrc .lq span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.lrc .lq .ok{background:#eaf6ee;color:#2a7a45}.lrc .lq .no{background:#fdecea;color:#b3261e}
+.lrc .lq .ic{width:16px;height:16px}
+.lrc .la2{margin-top:8px;font-size:15px}.lrc .la2 b{color:var(--otx);margin-right:8px}
+.lrc .lw{margin-top:6px;font-size:14px;line-height:1.55;color:#444}
+.lrc .lroom{margin-top:8px;font-size:13px;font-weight:700;color:var(--otx)}
+
+.hk0{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--otx);margin-top:4px}
+h1.appk2{font-family:var(--en);font-weight:700;font-size:clamp(30px,9.6vw,42px);line-height:1.02;letter-spacing:-.01em;margin-top:8px;color:var(--ink)}
+h1.appk2 span{display:inline-block;background:var(--orange);padding:2px 10px 0;margin:4px 0 0 -10px}
+
+.pc4{background:var(--ink);color:#fff;border-radius:20px;padding:22px 20px 20px;margin-top:22px}
+.pc4 .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pc4 .k{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--orange)}
+.pc4 .n{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.pc4 .n b{font-size:30px;line-height:1;color:#fff;letter-spacing:0;margin-right:4px}
+.pc4 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pc4 .seg i{height:6px;border-radius:3px;background:#4a4a4a}.pc4 .seg i.on{background:var(--orange)}
+.pc4 .h{font-family:var(--th);font-size:20px;font-weight:700;line-height:1.45;margin-top:16px}
+.pc4 .cta.go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:8px 8px 8px 22px;min-height:56px;font-size:17px}
+.pc4 .ar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--orange);display:grid;place-items:center}
+.pc4 .ar .ic{width:20px;height:20px}
+.pc4 .gk{font-family:var(--th2);font-size:13px;color:var(--muted);margin-top:18px;padding-top:14px;border-top:1px solid #444}
+.pc4 .gb{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pc4 .gb li{display:flex;gap:10px;align-items:flex-start;font-family:var(--th2);font-size:15px;line-height:1.45;color:#e6e0d6}
+.pc4 .gb .ic{flex:none;width:18px;height:18px;margin-top:2px;color:#6b6b6b}
+.pc4 .gb li.on .ic{color:var(--orange)}
+.ddg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ddg .la{flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:92px;font-weight:700;font-size:17px}
+.ddg .la .lk{width:36px;height:36px}.ddg .la small{display:block;font-size:14px;font-weight:500;color:#555}.ddg .dd0 .lk{background:#eaf6ee;color:#2a7a45}.ddg .dd1 .lk{background:#fdecea;color:#b3261e}
+.ddg .la.ok .lk,.ddg .la.no .lk{color:#fff}
+.ckw{background:var(--white);border-radius:14px;padding:16px;margin-top:18px}.ckw .lg2{margin-top:0}
+.ckn{display:block;margin-top:10px}.ckn span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.ckn input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--mrz);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+.ckh{font-family:var(--en);font-size:14px;font-weight:700;letter-spacing:.06em;margin:18px 0 6px}.ckh.do{color:#2a7a45}.ckh.nt{color:#b3261e}
+.ck{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45;border-top:1px solid var(--hair);padding:11px 2px;color:var(--ink)}
+.ck .bx{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}.ck.ok .bx{background:#eaf6ee;color:#2a7a45}.ck.warn .bx{background:#fdecea;color:#b3261e}
+.ck .bx .ic{width:15px;height:15px}
+.ckc{margin-top:14px;font-size:15px;line-height:1.5}.ckc b{color:var(--otx)}
+.msd{margin-top:12px}.msd summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--otx);padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.dd2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ddc{border-radius:14px;padding:14px 12px}.ddc.do{background:#eaf6ee}.ddc.nt{background:#fdecea}
+.ddc>p{font-family:var(--en);font-weight:700;font-size:20px;letter-spacing:.04em;margin-bottom:6px}.ddc.do>p{color:#2a7a45}.ddc.nt>p{color:#b3261e}
+.ddc ul{list-style:none;margin:0;padding:0}.ddc li{display:flex;gap:6px;align-items:flex-start;font-size:15px;line-height:1.35;padding:7px 0;border-top:1px solid rgba(0,0,0,.08)}
+.ddc li .ic{flex:none;width:16px;height:16px;margin-top:2px}.ddc li.ok .ic{color:#2a7a45}.ddc li.warn .ic{color:#b3261e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><button class="hbtn" id="homeBtn" aria-label="กลับหน้าหลัก" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="hlogo" src="assets/investnow-light.png" alt="#investnow"></header>
+  <div id="demo" class="demo" hidden>โหมดตัวอย่าง · ตัวเลขในห้องเป็นข้อมูลสมมติ</div>
+  <main id="app"></main>
+  <footer class="foot">THE INVESTORS 2570 · ตลาดหลักทรัพย์แห่งประเทศไทย<br>ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน การลงทุนมีความเสี่ยง</footer>
+</div>
+<button class="rst" id="resetBtn" aria-label="เริ่มใหม่ทั้งหมด"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>เริ่มใหม่</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+const {PRODUCTS,GROUPS,P,QUIZ,LEARN,quizPicks,ROLES,STEPS,WHENS,DEFAULT_ROLE,LIVE}=PUC;
+const app=document.getElementById('app');
+const KEY='puc_state_v1';
+const uuid=()=>(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+let S=load()||{};
+S.device=S.device||uuid(); S.view=S.view||'home'; S.answers=S.answers||[]; S.planDraft=S.planDraft||null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+save();
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+
+let timer=null;
+function go(v){S.view=v;save();if(timer){clearInterval(timer);timer=null}render();window.scrollTo(0,0)}
+document.getElementById('homeBtn').onclick=()=>go('home');
+(function(){const b=document.getElementById('resetBtn'),t=b.querySelector('span');let armT=null;
+  const disarm=()=>{b.classList.remove('arm');t.textContent='เริ่มใหม่';armT=null};
+  b.onclick=()=>{
+    if(!armT){b.classList.add('arm');t.textContent='แตะอีกครั้งเพื่อเริ่มใหม่';armT=setTimeout(disarm,3000);return}
+    clearTimeout(armT);disarm();
+    const dev=S.device;S={device:dev,view:'home',answers:[],planDraft:null};save();
+    toast('เริ่มใหม่แล้ว เล่นได้เลย');go('home');
+  };
+})();
+window.addEventListener('online',()=>PUC.flush());
+PUC.flush();
+
+/* ---------- views ---------- */
+function vHome(){
+  const done=[!!S.vote,!!S.learn,!!S.plan],n=done.filter(Boolean).length,nx=done.indexOf(false);
+  const C=2*Math.PI*30;
+  const next=[['vote','เริ่ม Power Up กัน'],['learn','ไปต่อ Step 2: Do & Don\'t'],[S.quiz?'plan':'quiz','ไปต่อ Step 3: หาทิศทาง']][nx]||['planR','ดูแผนของฉัน'];
+  const rows=[['WHY PORTFOLIO MATTERS?','Session 1 · เช็กพอร์ตตัวเอง เทียบกับคนในงาน','pie',S.vote?'voteR':'vote'],
+    ['HOW TO BUILD WINNING PORTFOLIOS?','Session 2 · เกม Do หรือ Don\'t 8 ข้อ พร้อมสรุปก่อนซื้อหุ้น','th',S.learn?'learnR':'learn'],
+    ['WHAT TO INVEST?','Session 3 · หา Products ที่น่าลอง แล้ววางแผนต่อ','compass',S.plan?'planR':S.quiz?'plan':'quiz']];
+  const row=(r,i)=>`<button class="srow ${i===nx?'nx':''}" data-go="${r[3]}"><span class="it ${done[i]?'o':i===nx?'d':'g'}">${ic(done[i]?'ok':r[2])}</span>
+    <span class="tx"><b>${r[0]}</b><small>${r[1]}</small></span><span class="st ${done[i]?'ok':i===nx?'go':''}">${done[i]?'เสร็จแล้ว':i===nx?'ทำได้เลย':'รอก่อน'}</span></button>`;
+  return `<p class="hk0">THE INVESTORS · POWER UP THE NEXT MOVE</p><h1 class="appk2">YOUR PORTFOLIO<br><span>COMPASS</span></h1><p class="hi" style="margin-top:22px;font-size:18px;line-height:1.55;color:var(--ink)"><b style="font-size:22px">สวัสดีนักลงทุน</b><br>ยินดีต้อนรับสู่งาน <span style="white-space:nowrap">THE INVESTORS</span><br>มา Power Up Portfolio ไปด้วยกัน</p>
+  <div class="pc4">
+    <div class="t"><span class="k">YOUR PROGRESS</span><span class="n"><b>${n}</b>/ 3 STEPS</span></div>
+    <div class="seg" role="img" aria-label="ทำแล้ว ${n} จาก 3 ขั้น">${done.map(d=>`<i class="${d?'on':''}"></i>`).join('')}</div>
+    <p class="h">${n===0?'ร่วมทำ 3 Steps รับแผน <span style="white-space:nowrap">Power Up</span> พอร์ตของคุณ':n<3?`อีก ${3-n} ${3-n>1?'Steps':'Step'} ก็ได้แผน <span style="white-space:nowrap">Power Up</span> พอร์ตของคุณ`:'ครบแล้ว ขอบคุณที่มาเล่นด้วยกันนะ'}</p>
+    <button class="cta go" data-go="${next[0]}"><span>${next[1]}</span><span class="ar">${ic('arrow')}</span></button>
+  </div>
+  <p class="sh">3 Steps</p>
+  ${rows.map(row).join('')}
+  <p class="sh">ทำความรู้จัก 8 สินค้าเพื่อการลงทุน <button data-go="lib">ดูทั้งหมด</button></p>
+  <div class="hs">${PRODUCTS.map(p=>`<button data-go="lib"><span class="it s">${ic(p.k)}</span><b>${p.name}</b><small>${p.sHelp}</small></button>`).join('')}</div>
+  <div class="priv">${ic('shield')}<span>ตอบได้ตามสบายเลย คำตอบของคุณไม่ระบุตัวตน</span></div>
+  ${LIVE?'':'<a class="link" href="screen.html">Stage screen (demo)</a>'}`;
+}
+
+
+function chipGroups(sel,attr){
+  return GROUPS.map(g=>`<div class="grp"><div class="chips">
+    ${PRODUCTS.filter(p=>p.group===g.k).map(p=>`<button class="chip" ${attr}="${p.k}" aria-pressed="${sel.includes(p.k)}">${p.name}</button>`).join('')}
+  </div></div>`).join('');
+}
+function pickGroups(use,aw){
+  return GROUPS.map(g=>`<div class="grp"><div class="picks">
+    ${PRODUCTS.filter(p=>p.group===g.k).map(p=>{const u=use.includes(p.k),a=aw.includes(p.k);return `<div class="pk ${u?'use':a?'aw':''}">
+      <div class="pkh"><span class="it s">${ic(p.k)}</span><span><b>${p.name}</b><small>${p.hook}</small></span></div>
+      ${p.tags?`<span class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</span>`:''}
+      <div class="seg"><button class="u" data-st="use" data-k="${p.k}" aria-pressed="${u}">${u?ic('ok'):''}ลงทุนอยู่</button><button class="a" data-st="aw" data-k="${p.k}" aria-pressed="${a}">${a?ic('book'):''}เคยได้ยิน</button></div>
+    </div>`}).join('')}
+  </div></div>`).join('');
+}
+
+
+function vVote(){
+  dv();
+  const nSel=S.voteDraft.length+S.awDraft.length;
+  return `<div class="vh"><div class="r"><span class="it o">${ic('pie')}</span><span><small>STEP 1 · SESSION 1</small><b role="heading" aria-level="1">What's in your portfolio?</b><em class="vth">พอร์ตของคุณมีอะไรบ้าง</em></span><span class="cnt"><b>${nSel}</b>/${PRODUCTS.length}</span></div>
+    <p>กด Product ละ 1 ปุ่มพอ ตัวไหนไม่รู้จัก ข้ามได้เลย</p>
+    <div class="lgd"><span class="u">${ic('ok')}ลงทุนอยู่</span><span class="a">${ic('book')}เคยได้ยิน</span></div></div>
+  ${pickGroups(S.voteDraft,S.awDraft)}
+  <button class="cta" id="sendVote">ส่งคำตอบ${nSel?` · เลือกแล้ว ${nSel}`:''} ${ic('arrow')}</button>
+  <p class="small" style="margin-top:10px">ยังไม่มีสักตัวก็กดส่งได้เลย ไม่เป็นไร</p>`;
+}
+function dv(){if(!S.voteDraft)S.voteDraft=(S.vote||[]).slice();if(!S.awDraft)S.awDraft=(S.aware||[]).slice()}
+
+
+function vQuiz(){
+  const i=Math.min(S.answers.filter(a=>a!=null).length,QUIZ.length-1);
+  const q=QUIZ[i];
+  return `<div class="qtop"><span class="bar0"><i style="width:${(i+1)*100/QUIZ.length}%"></i></span><b>${i+1}/${QUIZ.length}</b></div>
+  <div class="qcard"><span class="it o">${ic(q.ic)}</span><small>STEP 3 · หาทิศทาง · สถานการณ์ที่ ${i+1}</small><h1>${esc(q.q)}</h1></div>
+  <p class="small" style="margin-top:12px">เลือกแบบที่เป็นตัวคุณ ไม่มีถูกผิด</p>
+  <div class="qg">${q.a.map((a,j)=>`<button class="qa" data-q="${i}" data-a="${j}"><span class="ib">${ic(a[1])}</span>${esc(a[0])}</button>`).join('')}</div>
+  ${i>0?'<button class="ghost" id="qBack">ย้อนกลับข้อก่อนหน้า</button>':''}`;
+}
+
+
+
+function vLearn(){
+  const i=Math.min(S.learnStep||0,LEARN.length-1),q=LEARN[i],ans=S.learnAns||[],a=ans[i];
+  const done=a!=null,ok=a===q.c;
+  const opt=(t,j)=>{const cls=done?(j===q.c?'ok':j===a?'no':'dim'):'';
+    return `<button class="la dd${j}" data-la="${j}" ${done?'disabled':''}><span class="lk">${ic(j?'warn':'ok')}</span><span>${t}<small>${j?'ไม่ควรทำ':'ควรทำ'}</small></span></button>`};
+  return `<div class="qtop"><span class="bar0"><i style="width:${(i+1)*100/LEARN.length}%"></i></span><b>${i+1}/${LEARN.length}</b></div>
+  <div class="qcard"><small>STEP 2 · DO หรือ DON'T? · ข้อที่ ${i+1}</small><h1>${esc(q.q)}</h1></div>
+  <div class="ddg">${q.a.map(opt).join('')}</div>
+  ${done?`<div class="fb ${ok?'ok':''}"><b>${ok?'ใช่เลย':'อันนี้คือ '+q.a[q.c]}</b><span>${esc(q.why)}</span></div>
+  <button class="cta" id="learnNext">${i<LEARN.length-1?'ข้อต่อไป':'ดูผลของฉัน'} ${ic('arrow')}</button>`:'<p class="small" style="margin-top:12px">พฤติกรรมนี้ควรทำ หรือไม่ควรทำ ก่อนซื้อหุ้น? กดแล้วดูเหตุผลได้ทันที</p>'}
+  ${i>0?'<button class="ghost" id="learnBack">ย้อนกลับข้อก่อนหน้า</button>':''}`;
+}
+function vLearnR(){
+  const L=S.learn,sc=L.correct.filter(Boolean).length,CL=PUC.CHECKLIST;
+  const msg=sc===LEARN.length?'ถูกครบทุกข้อ เอาสรุปด้านล่างไปติ๊กในสมุดจดกับหุ้นของคุณได้เลย':'ฟัง Session 2 ต่อแล้วจะเห็นภาพชัดขึ้น เก็บสรุปด้านล่างไว้ติ๊กในสมุดได้เลย';
+  const mi=LEARN.map((q,i)=>L.correct[i]?'':`<div class="lrc"><p class="lq"><span class="no">${ic('warn')}</span>${esc(q.q)}</p><p class="la2"><b>${q.a[q.c]}</b>${esc(q.why)}</p></div>`).join(''),nm=LEARN.length-sc;
+  const miss=nm?`<details class="msd"><summary>ดูเหตุผล ${nm} ข้อที่พลาด</summary>${mi}</details>`:'';
+  const row=(k,t)=>`<li class="${k}">${ic(k)}<span>${esc(t)}</span></li>`;
+  return `<p class="kick">STEP 2 · DONE</p><h1 class="ttl">คุณตอบ Do Don't ถูกต้อง ${sc} จาก ${LEARN.length} ข้อ</h1>
+  <p class="lead">${msg}</p>
+  <p class="live"><i></i><span id="lrn">กำลังโหลด…</span></p>
+  ${miss}
+  <p class="lg2">สรุป Do &amp; Don't ก่อนซื้อหุ้น</p>
+  <div class="dd2"><div class="ddc do"><p>DO</p><ul>${CL.do.map(t=>row('ok',t)).join('')}</ul></div>
+  <div class="ddc nt"><p>DON'T</p><ul>${CL.dont.map(t=>row('warn',t)).join('')}</ul></div></div>
+  ${formsBlock('2-learn','ถูก '+sc+'/'+LEARN.length+' | คำตอบ: '+L.answers.map((a,i)=>(i+1)+':'+LEARN[i].a[a]).join(' '))}
+  <div class="nb">${ic('doc')}<span><b>จดลงสมุดหน้าใน 2</b>ติ๊ก Do &amp; Don't ในสมุดกับหุ้นของคุณ 1 ตัว แล้วจด 3 Key takeaways จาก Session 2</span></div>
+  ${S.plan?'':`<button class="cta" data-go="${S.quiz?'plan':'quiz'}">ไปต่อ Step 3: หาทิศทาง</button>`}
+  <button class="ghost" id="redoLearn">เล่นใหม่</button>${S.plan?'<button class="cta" data-go="home">กลับหน้าแรก</button>':''}`;
+}
+
+function whyBox(p){
+  const w=PUC.quizWhy(S.answers,p.k),allTh=(S.answers||[]).every((a,i)=>a==null||QUIZ[i].a[a][1]==='th');
+  const body=w.length?w.map(x=>`<p>ข้อ ${x.n} คุณเลือก “${esc(x.t)}”</p>`).join(''):`<p>${allTh?'คุณเลือกแนวหุ้นไทยเกือบทุกข้อ ซึ่งเป็นแกนของพอร์ตอยู่แล้ว ตัวนี้คือเครื่องมือที่ช่วยเสริมแกนนั้น':'คุณยังไม่เคยใช้ตัวนี้ และมันช่วยเสริมแนวทางที่คุณเลือก'}</p>`;
+  return `<div class="why"><p class="k">ทำไมถึงเป็น ${p.name}</p>${body}<p class="ft">${p.fit}</p></div>`;
+}
+function productCard(k,dark,why){
+  const p=P[k];
+  const und=p.underlyings?`<div class="row"><p class="k">${p.undTitle||'มีให้เลือกอ้างอิงอะไรบ้าง'}</p><div class="und">${p.underlyings.map(u=>`<div><b>${u[0]}</b><span>${u[1]}</span></div>`).join('')}</div></div>`:'';
+  return `<div class="card ${dark?'dark':''}"><p class="pe">${p.en}</p><p class="pn">${p.name}</p>
+    <div class="row"><p class="v"><b>${p.hook}</b></p></div>
+    ${why?whyBox(p):''}
+    <div class="row"><p class="k">สั้นๆ คืออะไร</p><p class="v">${p.what}</p></div>
+    <div class="row"><p class="k">ช่วยพอร์ตคุณได้อย่างไร</p><p class="v">${p.use}</p></div>
+    ${p.start?`<div class="row"><p class="k">เริ่มได้ยังไง</p><p class="v">${p.start}</p></div>`:''}
+    ${und}
+    <div class="row"><p class="k">สิ่งที่ควรรู้ก่อนเริ่ม</p><p class="v">${p.risk}</p></div>
+    ${dark?`<div class="ask"><b>คำถามน่าถามก่อนลงทุน:</b><br>${p.ask}</div>`:''}
+    <span class="booth">ไปที่${p.booth}</span></div>`;
+}
+
+function vPlan(){
+  const D=S.planDraft||(S.planDraft={picks:(S.quiz||[]).slice(0,2),items:{}});
+  D.picks.forEach(k=>{if(!D.items[k])D.items[k]={role:ROLES[DEFAULT_ROLE[k]],step:null,when:null}});
+  save();
+  const rec=new Set(S.quiz||[]);
+  const list=PRODUCTS.map(p=>{const on=D.picks.includes(p.k);return `<button class="chip" data-pp="${p.k}" aria-pressed="${on}">${on?ic('ok'):''}${p.name}</button>`}).join('');
+  const card=k=>{const it=D.items[k],p=P[k];
+    const btn=(arr,f,cls)=>`<div class="${cls}">${arr.map(x=>`<button data-k="${k}" data-f="${f}" data-x="${esc(x)}" aria-pressed="${it[f]===x}">${x}</button>`).join('')}</div>`;
+    return `<div class="pc2"><div class="hdr"><span class="it s o">${ic(k)}</span><p class="pn">${p.name}</p><span class="rl">${it.role}</span></div>
+      <div class="bn"><p>${p.name} ช่วย Power Up พอร์ตคุณยังไง</p>${(p.benefits||[]).map(b=>`<div>${ic('ok')}<span>${b}</span></div>`).join('')}</div>
+      <p class="q">ทำความรู้จักแบบไหน</p>${btn(STEPS,'step','g2')}
+      <p class="q">เมื่อไหร่</p>${btn(WHENS,'when','g3')}
+      <p class="hint">เริ่มต้นยังไง · ${p.start}</p>
+      <p class="sent"><b>${p.name}</b> → ${it.step||'…'} · ${it.when||'…'}</p></div>`};
+  const left=D.picks.reduce((n,k)=>n+(D.items[k].step?0:1)+(D.items[k].when?0:1),0);
+  const ok=D.picks.length>0&&left===0;
+  return `<p class="kick">STEP 3 · SESSION 3 · วางแผน</p>
+  <h1 class="ttl">What's next for you?</h1>
+  <p class="lead">ปีนี้อยากลองรู้จักอะไรเพิ่ม ใช้ไม่ถึงนาที แตะเลือกได้เลย</p>
+  <p class="stp">1 · เลือกสิ่งที่สนใจ <span>เลือกได้มากกว่า 1 อย่าง</span></p>
+  <div class="chips">${list}</div>${rec.size?'<p class="small" style="margin-top:8px">เลือกจากผล Quiz ไว้ให้แล้ว เปลี่ยนได้นะ</p>':''}
+  ${D.picks.length?`<p class="stp">2 · จะทำความรู้จักแบบไหน และเมื่อไหร่</p>${D.picks.map(card).join('')}`:''}
+  <button class="cta" id="sendPlan" ${ok?'':'disabled'}>${ok?'บันทึกแผนของฉัน':D.picks.length?`เลือกอีก ${left} ช่องก็เสร็จ`:'เลือกอย่างน้อย 1 อย่าง'}</button>`;
+}
+
+
+function formsBlock(stage,text){
+  const u=PUC.formsUrl(stage,S.device,text);
+  if(!u)return '';
+  const done=(S.formsDone||{})[stage];
+  return `<div class="forms"><p class="kick">SAVE TO EVENT LOG</p>
+    <p class="small" style="margin-top:6px">${done?'บันทึกแล้ว ขอบคุณนะ':'กด <b>ส่ง</b> ในฟอร์มด้านล่างครั้งเดียวพอ คำตอบถูกกรอกไว้ให้แล้ว'}</p>
+    ${done?'':`<iframe src="${u}&embed=true" title="แบบฟอร์มบันทึกการเล่น" loading="lazy"></iframe>
+    <button class="ghost" data-fdone="${stage}">บันทึกแล้ว</button>
+    <a class="link" href="${u}" target="_blank" rel="noopener">ฟอร์มไม่ขึ้น? เปิดที่นี่</a>`}</div>`;
+}
+
+const ICO={bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',bond:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h4"/><circle cx="16" cy="14.5" r="1.6"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',back:'<path d="M15 5l-7 7 7 7"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',doc:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',
+ wave:'<path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-4 5-2"/><path d="M2 18c2.5-3 5-3 7.5 0s5 3 7.5 0"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ pie:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',
+ th:'<path d="M4 20V9l8-5 8 5v11z"/><path d="M9.5 20v-5h5v5"/>',
+ dr:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',
+ etf:'<path d="M3.5 10h17l-1.8 10H5.3z"/><path d="M8 10l4-6 4 6"/>',
+ li:'<path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4"/>',
+ dw:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+ fut:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ opt:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ card:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+ warn:'<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.6v.1"/>',
+ chat:'<path d="M4 5h16v11H9.5L4 20z"/>'};
+function ic(n,c){return `<svg class="ic ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||''}</svg>`}
+function pct(n,d){return d?Math.round(n*100/d):0}
+function hum(v){return v>=90?'เกือบทั้งห้อง':v>=60?'คนส่วนใหญ่ในห้อง':v>=40?'ประมาณครึ่งห้อง':v>=10?`ราว ${Math.round(v/10)} ใน 10 คน`:'ไม่ถึง 1 ใน 10 คน'}
+function voteDonuts(r,mine){
+  const n=r.vote_n||0,list=PRODUCTS.map(p=>({p,v:pct(r.vote[p.k]||0,n),m:mine.includes(p.k)}));
+  const by=a=>a.sort((x,y)=>y.v-x.v),a=by(list.filter(x=>x.m)),b=by(list.filter(x=>!x.m)),top=by(list.slice())[0];
+  const C=2*Math.PI*34;
+  const dn=x=>`<div class="dn ${x.m?'m':''}"><svg viewBox="0 0 84 84" role="img" aria-label="${x.p.name} ${x.v}% ของห้อง"><circle cx="42" cy="42" r="34" fill="none" stroke="${x.m?'#4a4a4a':'#ece7de'}" stroke-width="11"/><circle cx="42" cy="42" r="34" fill="none" stroke="${x.m?'#fbb034':'#9a9286'}" stroke-width="11" stroke-dasharray="${C*x.v/100} ${C}" transform="rotate(-90 42 42)" style="transition:stroke-dasharray .6s"/><text x="42" y="49" text-anchor="middle" class="pv">${x.v}%</text></svg><div class="nm">${x.p.name}</div><div class="hm">${hum(x.v)}</div>${!x.m&&r.aware?`<div class="aw">รู้จักแต่ยังไม่ใช้ ${pct(r.aware[x.p.k]||0,n)}%</div>`:''}<span class="bd ${x.m?'':(S.aware||[]).includes(x.p.k)?'':'o'}">${x.m?'ของคุณ':'คุณรู้จักแล้ว'}</span></div>`;
+  const lead=!mine.length?`ยังไม่เป็นไร วันนี้มาเริ่มดูไปพร้อมกัน ส่วนใหญ่ในห้องเริ่มจาก <b>${top.p.name}</b>`:top&&top.m?`คุณมี <b>${mine.length}</b> อย่างในพอร์ต และ <b>${top.p.name}</b> ก็เป็นสิ่งที่คนในห้องมีเหมือนคุณมากที่สุด`:`คุณมี <b>${mine.length}</b> อย่างในพอร์ต ส่วนคนในห้องมี <b>${top.p.name}</b> กันมากที่สุด`;
+  return `<p class="sumline">${lead}</p>
+  ${a.length?`<p class="vgrp">ของที่คุณมี <small>มีใครในห้องใช้เหมือนคุณบ้าง</small></p><div class="dg">${a.map(dn).join('')}</div>`:''}
+  ${b.length?`<p class="vgrp">ที่คนอื่นในห้องใช้กันอยู่ <small>อยากรู้จักเพิ่ม แวะถามได้ที่บูธ</small></p><div class="dg">${b.map(dn).join('')}</div>`:''}
+  <p class="capt" style="margin-top:12px">ตัวเลขในวงกลม คือ จากทุกคนในห้อง มีกี่ % ที่ใช้สินค้านั้น</p>`;
+}
+function voteTiles(r,mine){
+  const n=r.vote_n||0,list=PRODUCTS.map(p=>({p,v:pct(r.vote[p.k]||0,n),m:mine.includes(p.k)}));
+  const by=a=>a.sort((x,y)=>y.v-x.v),a=by(list.filter(x=>x.m)),b=by(list.filter(x=>!x.m));
+  const top=by(list.slice())[0];
+  const ten=v=>{const t=v/10;return t<1?'&lt;1<small>ใน 10 คน</small>':`${Math.round(t)}<small>ใน 10 คน</small>`};
+  const dots=v=>'<div class="dots">'+Array.from({length:10},(_,i)=>{const f=Math.max(0,Math.min(1,v/10-i));return `<i>${f>0?`<b style="width:${f*100}%"></b>`:''}</i>`}).join('')+'</div>';
+  const tile=x=>`<div class="tl ${x.m?'m':''}">${x.m?'<span class="bd">คุณใช้</span>':''}<div class="t1">${x.p.name}</div><div class="big">${ten(x.v)}</div>${dots(x.v)}<div class="pp">${x.v}% ของห้อง</div></div>`;
+  return `<p class="sumline">คุณใช้ <b>${mine.length}</b> จาก ${PRODUCTS.length} ประเภท · สิ่งที่คนในห้องใช้มากที่สุดคือ <b>${top?top.p.name:'-'}</b></p>
+  ${a.length?`<p class="vgrp">ที่คุณใช้อยู่ <small>ในห้องนี้มีกี่คนที่ใช้เหมือนคุณ</small></p><div class="tg">${a.map(tile).join('')}</div>`:''}
+  ${b.length?`<p class="vgrp">ที่คนในห้องใช้ แต่คุณยังไม่ได้ใช้</p><div class="tg">${b.map(tile).join('')}</div>`:''}`;
+}
+function voteCompare(r,mine){
+  const n=r.vote_n||0,list=PRODUCTS.map(p=>({p,v:pct(r.vote[p.k]||0,n),m:mine.includes(p.k)})).sort((a,b)=>b.v-a.v);
+  const sum=PRODUCTS.reduce((t,p)=>t+(r.vote[p.k]||0),0),avg=n?(sum/n).toFixed(1):'0';
+  const row=x=>`<div class="vrow ${x.m?'':'no'}"><span class="ck ${x.m?'':'o'}">${x.m?'✓':''}</span><div><div class="nm">${x.p.name}</div><div class="tr"><div class="fi" style="width:${x.v}%"></div></div></div><div class="pc">${x.v}%</div></div>`;
+  const a=list.filter(x=>x.m),b=list.filter(x=>!x.m);
+  return `<div class="cmp"><div class="y"><b>${mine.length}</b><span>ประเภทที่คุณใช้</span></div><div><b>${avg}</b><span>เฉลี่ยของคนในห้อง</span></div></div>
+  <p class="capt">ตัวเลข % = สัดส่วนคนในห้องที่ใช้สินค้านั้น</p>
+  ${a.length?`<p class="vgrp">ที่คุณใช้อยู่<small>มีคนในห้องใช้เหมือนคุณกี่ %</small></p>${a.map(row).join('')}`:''}
+  ${b.length?`<p class="vgrp">ที่คุณยังไม่ได้ใช้<small>คนในห้องใช้กี่ %</small></p>${b.map(row).join('')}`:''}`;
+}
+function barsHTML(counts,total,mine,skipTh){
+  return PRODUCTS.filter(p=>!(skipTh&&p.k==='th')).map(p=>{const v=pct(counts[p.k]||0,total);const m=mine&&mine.includes(p.k);
+    return `<div class="bar ${m?'mine':''}"><div class="bl"><span><b>${p.name}</b>${m?'<span class="me">คุณ</span>':''}</span><span>${v}%</span></div>
+    <div class="tr"><div class="fi" style="width:${v}%"></div></div></div>`}).join('');
+}
+function liveSec(id,title,sub){return `<div class="sec"><p class="kick">THIS ROOM · LIVE</p><h2 style="font-size:19px">${title}</h2>
+  <p class="live"><i></i><span id="${id}n">กำลังโหลด…</span></p>${sub?`<p class="small">${sub}</p>`:''}<div class="bars" id="${id}"></div></div>`}
+
+function vVoteR(){
+  return `<p class="kick">STEP 1 · DONE</p><h1 class="ttl">คำตอบของคุณกับคนในงาน</h1>
+  <p class="live"><i></i><span id="rvn">กำลังโหลด…</span></p>
+  <div id="rv"></div>
+  <div class="nb">${ic('doc')}<span><b>จดลงสมุดหน้าใน 1</b>ติ๊กตัวที่มีแล้วกับตัวที่อยากรู้จักเพิ่ม แล้วจด 3 Key takeaways จาก Session 1</span></div>
+  ${formsBlock('1-vote','ใช้อยู่: '+(S.vote.map(k=>P[k].name).join(', ')||'ยังไม่มี'))}
+  ${S.learn?'':'<button class="cta" data-go="learn">ไปต่อ Step 2: Do &amp; Don\'t</button>'}
+  <button class="ghost" data-go="vote">แก้คำตอบ</button>${S.learn?'<button class="cta" data-go="home">กลับหน้าแรก</button>':''}`;
+}
+function voteList(r,mine){
+  const n=r.vote_n||0,aw=r.aware||{},myAw=S.aware||[];
+  const list=PRODUCTS.map(p=>({p,v:pct(r.vote[p.k]||0,n),a:pct(aw[p.k]||0,n),m:mine.includes(p.k)})).sort((x,y)=>y.v-x.v);
+  const sum=PRODUCTS.reduce((t,p)=>t+(r.vote[p.k]||0),0),avg=n?(sum/n).toFixed(1):'0';
+  const C=2*Math.PI*18;
+  const ring=(v,m)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#eae6dd" stroke-width="6"/>${m?`<circle cx="22" cy="22" r="18" fill="none" stroke="#965210" stroke-width="8" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 22 22)"/>`:''}<circle cx="22" cy="22" r="18" fill="none" stroke="${m?'#fbb034':'#2b2b2b'}" stroke-width="6" stroke-dasharray="${C*v/100} ${C}" transform="rotate(-90 22 22)" style="transition:stroke-dasharray .6s"/></svg>`;
+  const row=x=>`<div class="lr">${ring(x.v,x.m)}<span class="tx"><b>${x.p.name}${!x.m&&myAw.includes(x.p.k)?'<em>คุณเคยได้ยิน</em>':''}</b><small>${x.m?'ลงทุนเหมือนคุณ':`อีก ${x.a}% เคยได้ยิน แต่ยังไม่ลงทุน`}</small></span><span class="pv">${x.v}%</span></div>`;
+  const a=list.filter(x=>x.m),b=list.filter(x=>!x.m);
+  return `<div class="stc"><div class="y"><small>พอร์ตของคุณ</small><b>${mine.length}<span>${mine.length===1?'Product':'Products'}</span></b><small style="margin-top:6px">${myAw.length?`เคยได้ยินอีก ${myAw.length} ${myAw.length===1?'Product':'Products'}`:'&nbsp;'}</small></div>
+    <div><small>ค่าเฉลี่ยในงาน</small><b>${avg}<span>Products</span></b><small style="margin-top:6px">ต่อคน</small></div></div>
+  <div class="lc"><p>Products ที่คุณลงทุนอยู่<span>คนในงานที่ลงทุน</span></p>${a.length?a.map(row).join(''):'<div class="lr"><span class="tx"><small>ยังไม่มีก็ไม่เป็นไร วันนี้มาดูไปด้วยกัน</small></span></div>'}</div>
+  <div class="lc"><p>คนอื่นๆ ล่ะเป็นยังไง<span>คนในงานที่ลงทุน</span></p>${b.map(row).join('')}</div>`;
+}
+
+function resultCard(k,lib){
+  const p=P[k],w=lib?[]:PUC.quizWhy(S.answers,k);
+  const why=w.length?`<p class="wy">เพราะคุณเลือก<br>${w.map(x=>`<b>${esc(x.t)}</b>`).join('')}</p>`:`<p class="wy">ตัวนี้คุณยังไม่เคยลอง แต่เข้ากับพอร์ตที่มีอยู่</p>`;
+  return `<div class="rc ${lib?'lt':''}"><div class="hd"><span class="bi">${ic(k)}</span><span class="tx"><b>${p.name}</b><small>${p.sHelp}</small></span><span class="pill">${p.booth}</span></div>
+    ${p.tags&&k==='fut'?`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}
+    ${lib?'':why}
+    ${p.powerUp?`<div class="pu">${ic('bolt')}<span><b>Power Up พอร์ตคุณยังไง</b>${p.powerUp}</span></div>`:''}
+    ${p.forWho?`<p class="fw"><b>เหมาะกับคนที่</b>${p.forWho}</p>`:''}
+    <div class="fx"><div>${ic('ok')}<span><small>ช่วยพอร์ตยังไง</small>${p.hook}</span></div>
+      <div>${ic('card')}<span><small>เริ่มต้นยังไง</small>${p.sStart}</span></div>
+      <div class="w">${ic('warn')}<span><small>ต้องระวังอะไร</small>${p.sRisk}</span></div></div>
+    <div class="ask2">${ic('chat')}<span><b>คำถามน่าถามก่อนลงทุน:</b> “${p.ask}”</span></div>
+    <details><summary>อ่านเพิ่ม</summary><p>${p.what}</p><p>${p.use}</p></details></div>`;
+}
+function vQuizR(){
+  return `<p class="kick">STEP 3 · SESSION 3 · ทิศทางของคุณ</p>
+  <h1 class="ttl">2 Products ที่น่าเรียนรู้เพิ่มเติม</h1>
+  <p class="lead">อยากให้ลองเรียนรู้เพิ่ม เสริมพอร์ตให้แกร่ง แวะคุยที่บูธหน้าห้อง</p>
+  ${S.quiz.map(k=>resultCard(k)).join('')}
+  ${formsBlock('2-quiz','น่ารู้จัก: '+S.quiz.map(k=>P[k].name).join(', ')+' | คำตอบ: '+S.answers.map((a,i)=>(i+1)+String.fromCharCode(65+a)).join(' '))}
+  <div class="nb">${ic('doc')}<span><b>จดลงสมุดหน้าใน 3</b>จดว่าแต่ละตัวช่วยพอร์ตคุณยังไง 2 ข้อ ถ้าจะเริ่มต้องทำอะไรก่อน และความเสี่ยงหลัก</span></div>
+  ${S.plan?'':'<button class="cta" data-go="plan">ไปต่อ: วางแผน Power Up ของฉัน</button>'}
+  <button class="ghost" id="redoQuiz">ทำ Quiz ใหม่</button>${S.plan?'<button class="cta" data-go="home">กลับหน้าแรก</button>':''}`;
+}
+
+function vPlanR(){
+  const items=S.plan;
+  return `<p class="kick">STEP 3 · DONE</p><h1 class="ttl">My Power Up Plan</h1>
+  <p class="lead">${items.length} ${items.length>1?"Products":"Product"} ที่คุณอยากรู้จัก และประโยชน์ที่พอร์ตจะได้</p>
+  ${items.map(it=>{const p=P[it.product];return `<div class="pl3"><div class="hd"><span class="it o">${ic(it.product)}</span><div><p class="pn">${p.name}</p><span class="rl">${it.role}</span></div></div>
+    <div class="bx"><p class="lb">ประโยชน์ที่ได้</p>${(p.benefits||[]).map(b=>`<div class="bi3">${ic('ok')}<span>${b}</span></div>`).join('')}</div>
+    <div class="fs">${ic('card')}<span><b>ก้าวแรกที่ทำได้เลย</b>${p.start}</span></div>
+    <p class="mt">แผนของคุณ · ${it.step} · ${it.when}</p>
+    <p class="pr">สิ่งที่ต้องจำ · ${p.principle}</p></div>`}).join('')}
+  <div class="nb">${ic('doc')}<span><b>จดลงสมุดหน้าใน 3</b>เขียน Product ที่อยากลองรู้จัก ช่วย Power Up พอร์ตยังไง ก้าวแรก และเมื่อไหร่ ด้วยลายมือตัวเอง แผนนี้เก็บในแอปให้แล้ว เปิดดูได้ทุกเมื่อ</span></div>
+  ${formsBlock('3-plan',items.map(it=>`${P[it.product].name}=${it.role}/${it.step}/${it.when}`).join('; '))}
+  <button class="ghost" id="redoPlan">แก้แผน</button><button class="cta" data-go="home">กลับหน้าแรก</button>`;
+}
+function vLib(){
+  return `<p class="kick">8 PRODUCTS</p><h1 class="ttl">ทำความรู้จัก 8 สินค้าเพื่อการลงทุน</h1>
+  <p class="lead">สรุปตัวละ 3 บรรทัด อยากรู้เพิ่มกด อ่านเพิ่ม</p>
+  ${GROUPS.map(g=>`${PRODUCTS.filter(p=>p.group===g.k).map(p=>resultCard(p.k,true)).join('')}`).join('')}
+  <button class="cta" data-go="home">กลับหน้าแรก</button>`;
+}
+
+/* ---------- live polling ---------- */
+async function poll(){
+  let r; try{r=await PUC.results()}catch(e){return}
+  const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+  if(S.view==='voteR'){set('rvn',`ตอบแล้ว ${r.vote_n} คน`);set('rv',({A:voteCompare,B:voteTiles,C:voteDonuts}[PUC.C.VOTE_VIEW]||voteList)(r,S.vote))}
+  if(S.view==='learnR'&&r.learn_n!=null){set('lrn',`ตอบแล้ว ${r.learn_n} คน`)}
+  if(S.view==='quizR'){set('rqn',`ตอบแล้ว ${r.quiz_n} คน`);set('rq',barsHTML(r.quiz,r.quiz_n,S.quiz,true))}
+  if(S.view==='planR'){
+    set('rpn',`${r.plan_n} คนทำแผนแล้ว · ${r.plan_new_people} คนอยากลองตัวใหม่`);
+    set('rp',PRODUCTS.map(p=>{const a=pct(r.vote[p.k]||0,r.vote_n),b=pct(r.plan[p.k]||0,r.plan_n);
+      return `<div class="bar"><div class="bl"><b>${p.name}</b><span>${a}% → ${b}%</span></div>
+      <div class="tr"><div class="fi" style="width:${a}%"></div></div><div class="tr2"><div class="fi2" style="width:${b}%"></div></div></div>`}).join(''));
+  }
+}
+
+/* ---------- render + events ---------- */
+function render(){
+  const v=S.view;
+  if((v==='voteR'&&!S.vote)||(v==='learnR'&&!S.learn)||(v==='quizR'&&!S.quiz)||(v==='planR'&&!S.plan))S.view='home';
+  document.getElementById('homeBtn').hidden=S.view==='home';
+  document.getElementById('resetBtn').hidden=S.view==='plan'||S.view==='vote'||!(S.vote||S.learn||S.quiz||S.plan||(S.answers&&S.answers.length)||(S.learnAns&&S.learnAns.length));
+  app.innerHTML=({home:vHome,vote:vVote,learn:vLearn,learnR:vLearnR,quiz:vQuiz,plan:vPlan,voteR:vVoteR,quizR:vQuizR,planR:vPlanR,lib:vLib}[S.view]||vHome)();
+  if(['voteR','learnR','quizR','planR'].includes(S.view)){poll();timer=setInterval(poll,(PUC.C.POLL_MS_PHONE||15000)+Math.random()*3000)}
+}
+
+app.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){go(b.dataset.go);return}
+  if(b.dataset.st){dv();const k=b.dataset.k,on=b.getAttribute('aria-pressed')!=='true';
+    S.voteDraft=S.voteDraft.filter(x=>x!==k);S.awDraft=S.awDraft.filter(x=>x!==k);
+    if(on)(b.dataset.st==='use'?S.voteDraft:S.awDraft).push(k);save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(b.id==='sendVote'){dv();S.vote=S.voteDraft.slice();S.aware=S.awDraft.slice();S.voteDraft=null;S.awDraft=null;save();
+    const ok=await PUC.submitSafe(S.device,'vote',{products:S.vote,aware:S.aware});if(!ok)toast('เน็ตไม่ค่อยดี เดี๋ยวระบบส่งให้เองนะ');go('voteR');return}
+  if(b.dataset.q!=null){const qi=+b.dataset.q;S.answers[qi]=+b.dataset.a;S.answers.length=qi+1;save();
+    if(qi===QUIZ.length-1){S.quiz=quizPicks(S.answers,S.vote||[]);save();
+      const ok=await PUC.submitSafe(S.device,'quiz',{picks:S.quiz,answers:S.answers});if(!ok)toast('เน็ตไม่ค่อยดี เดี๋ยวระบบส่งให้เองนะ');go('quizR')}
+    else render();return}
+  if(b.dataset.la!=null){const i=S.learnStep||0;S.learnAns=S.learnAns||[];S.learnAns[i]=+b.dataset.la;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(b.id==='learnNext'){const i=S.learnStep||0;
+    if(i<LEARN.length-1){S.learnStep=i+1;save();go('learn');return}
+    const ans=S.learnAns.slice(0,LEARN.length);S.learn={answers:ans,correct:ans.map((a,j)=>a===LEARN[j].c)};S.learnAns=null;S.learnStep=0;save();
+    const ok=await PUC.submitSafe(S.device,'learn',S.learn);if(!ok)toast('เน็ตไม่ค่อยดี เดี๋ยวระบบส่งให้เองนะ');go('learnR');return}
+  if(b.id==='learnBack'){S.learnStep=Math.max(0,(S.learnStep||0)-1);save();go('learn');return}
+  if(b.id==='redoLearn'){S.learn=null;S.learnAns=[];S.learnStep=0;go('learn');return}
+  if(b.id==='qBack'){S.answers.pop();save();render();return}
+  if(b.id==='redoQuiz'){S.answers=[];go('quiz');return}
+  if(b.dataset.pp){const D=S.planDraft;const k=b.dataset.pp;const i=D.picks.indexOf(k);
+    if(i<0){D.picks.push(k)}else D.picks.splice(i,1);save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(b.dataset.f){const it=S.planDraft.items[b.dataset.k];it[b.dataset.f]=b.dataset.x;save();
+    const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(b.id==='sendPlan'){const D=S.planDraft;S.plan=D.picks.map(k=>Object.assign({product:k},D.items[k]));save();
+    const ok=await PUC.submitSafe(S.device,'plan',{items:S.plan});if(!ok)toast('เน็ตไม่ค่อยดี เดี๋ยวระบบส่งให้เองนะ');go('planR');return}
+  if(b.id==='redoPlan'){S.planDraft={picks:S.plan.map(i=>i.product),items:Object.fromEntries(S.plan.map(i=>[i.product,{role:i.role,step:i.step,when:i.when}]))};go('plan');return}
+  if(b.dataset.fdone){S.formsDone=S.formsDone||{};S.formsDone[b.dataset.fdone]=true;save();render();return}
+});
+render();
+})();
+</script>
+</body>
+</html>

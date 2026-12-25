@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Portfolio Compass · Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=IBM+Plex+Sans:wght@600;700&display=swap">
+<style>
+@font-face{font-family:'DB Manothai';src:local('DB Manothai'),local('DB Manothai X'),url('fonts/DBManothai.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DB Manothai';font-weight:700;src:local('DB Manothai Bold'),local('DB Manothai X Bold'),url('fonts/DBManothai-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'TheSans';src:local('TheSans'),local('The Sans'),url('fonts/TheSans.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'TheSans';font-weight:700;src:local('TheSans Bold'),local('The Sans Bold'),url('fonts/TheSans-Bold.woff2') format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#2b2b2b;--orange:#fbb034;--otx:#965210;--warm:#f7f4ef;--mrz:#eae6dd;--label:#6b6b6b;--white:#fff;--green:#2a9d55;
+  --th:'TheSans','DB Manothai','IBM Plex Sans Thai',Tahoma,sans-serif;--en:'TheSans','IBM Plex Sans',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--warm);color:var(--ink);font-family:var(--th);font-size:15px;line-height:1.5}
+header{background:var(--ink);color:var(--white);padding:16px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header img{height:26px}
+.brand{font-family:var(--en);font-weight:700;letter-spacing:.12em;font-size:15px}.brand span{color:var(--orange)}
+.tag{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.1em;background:var(--orange);color:var(--ink);border-radius:999px;padding:2px 10px}
+.sp{flex:1}
+.upd{font-size:13px;color:#cfc7b8}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--ink);background:var(--white);color:var(--ink);padding:8px 14px;font-weight:600;min-height:40px}
+header button{background:transparent;color:var(--white);border-color:#666}
+button.pri{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:24px}
+.mode{font-size:13px;background:#fff4dd;border:1px solid var(--orange);border-radius:10px;padding:10px 14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--white);border-radius:14px;padding:16px}
+.kpi small{display:block;font-size:13px;color:var(--label)}
+.kpi b{display:block;font-family:var(--en);font-size:30px;line-height:1.2;margin-top:4px}
+.kpi i{font-style:normal;font-size:13px;color:var(--otx);font-weight:600}
+.kpi.d{background:var(--ink);color:var(--white)}.kpi.d small{color:#cfc7b8}.kpi.d i{color:var(--orange)}
+h2{font-size:20px;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .k{font-family:var(--en);font-size:12px;letter-spacing:.12em;color:var(--otx)}
+.sub{font-size:14px;color:var(--label)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.card{background:var(--white);border-radius:14px;padding:16px 18px}
+.card h3{font-size:15px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;font-weight:600;color:var(--label);text-align:left;padding:6px 6px;border-bottom:1px solid var(--mrz);white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid var(--mrz);vertical-align:middle}
+td.n{font-family:var(--en);font-weight:700;text-align:right;white-space:nowrap;width:1%}
+th.n{text-align:right}
+.bar{height:10px;background:var(--mrz);border-radius:5px;overflow:hidden;min-width:60px;display:flex}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.o{background:var(--orange);box-shadow:inset 0 0 0 1px var(--otx)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--label);margin:2px 0 8px}
+.lg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ink);margin-right:5px;vertical-align:-1px}
+.lg span.o::before{background:var(--orange);box-shadow:inset 0 0 0 1px var(--otx)}
+.q{margin-top:12px}.q .qt{margin-bottom:6px}
+.q .qt{font-weight:700;font-size:15px}
+.q .qt small{font-family:var(--en);font-weight:700;color:var(--otx);margin-right:6px}
+.pr{font-size:12px;color:var(--label)}
+.ex{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.login{max-width:380px;margin:12vh auto;background:var(--white);border-radius:16px;padding:28px}
+.login h1{font-size:22px}.login p{font-size:14px;color:var(--label);margin-top:6px}
+.login input{font:inherit;width:100%;margin-top:14px;padding:10px 12px;border:1.5px solid #8b8370;border-radius:10px;font-size:16px}
+.login button{width:100%;margin-top:12px}
+.err{color:#b3261e;font-size:14px;margin-top:8px;min-height:20px}
+.note{font-size:13px;color:var(--label);margin-top:28px;line-height:1.6}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/investnow-dark.png" alt="#investnow">
+  <span class="brand">YOUR PORTFOLIO <span>COMPASS</span></span><span class="tag">ADMIN</span>
+  <span class="sp"></span>
+  <span class="upd" id="upd" role="status" aria-live="polite"></span>
+  <label class="upd"><input type="checkbox" id="auto" checked> อัปเดตอัตโนมัติทุก 30 วินาที</label>
+  <button id="ref">รีเฟรช</button>
+</header>
+<main id="app"><p class="sub">กำลังโหลด…</p></main>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+const {PRODUCTS,P,QUIZ,LEARN,STEPS,WHENS,ROLES,LIVE}=PUC;
+const app=document.getElementById('app');
+const KEY_SS='puc_admin_key';
+let key='';try{key=sessionStorage.getItem(KEY_SS)||''}catch(e){}
+let rows=[],timer=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const fmtT=d=>new Date(d).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+
+function loginView(msg){
+  app.innerHTML=`<form class="login" id="lf"><h1>เข้าหน้า Admin</h1><p>ใส่รหัส Admin ของทีม (ตั้งไว้ในไฟล์ supabase.sql)</p>
+  <label for="pin" class="pr" style="display:block;margin-top:14px">รหัส Admin</label>
+  <input id="pin" type="password" autocomplete="current-password" style="margin-top:4px">
+  <p class="err" role="alert">${msg||''}</p><button class="pri" type="submit">เข้าสู่ระบบ</button></form>`;
+  document.getElementById('lf').onsubmit=e=>{e.preventDefault();key=document.getElementById('pin').value.trim();try{sessionStorage.setItem(KEY_SS,key)}catch(e){}load()};
+  document.getElementById('pin').focus();
+}
+
+async function load(){
+  try{rows=await PUC.adminData(key)||[]}
+  catch(e){if(LIVE){try{sessionStorage.removeItem(KEY_SS)}catch(_){};loginView(key?'รหัสไม่ถูกต้อง หรือเชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง':'');return}rows=[]}
+  render();
+  document.getElementById('upd').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+function stats(){
+  const dev={};rows.forEach(r=>{(dev[r.device_id]=dev[r.device_id]||{})[r.stage]=r.payload});
+  const D=Object.values(dev),vote=D.filter(d=>d.vote),learn=D.filter(d=>d.learn),quiz=D.filter(d=>d.quiz),plan=D.filter(d=>d.plan);
+  const lAns=LEARN.map(q=>q.a.map(()=>0)),lOk=LEARN.map(()=>0),lScore=LEARN.map(()=>0).concat(0);
+  learn.forEach(d=>{(d.learn.answers||[]).forEach((a,i)=>{if(lAns[i]&&lAns[i][a]!=null)lAns[i][a]++});const c=(d.learn.correct||[]);c.forEach((x,i)=>{if(x)lOk[i]++});lScore[c.filter(Boolean).length]++});
+  const all3=D.filter(d=>d.vote&&d.learn&&d.plan).length;
+  const inv={},aw={};PRODUCTS.forEach(p=>{inv[p.k]=0;aw[p.k]=0});
+  let invSum=0,onlyTh=0;
+  vote.forEach(d=>{const v=d.vote;(v.products||[]).forEach(k=>inv[k]++);(v.aware||[]).forEach(k=>aw[k]++);invSum+=(v.products||[]).length;
+    if((v.products||[]).length===1&&v.products[0]==='th')onlyTh++});
+  const ans=QUIZ.map(q=>q.a.map(()=>0)),picks={};PRODUCTS.forEach(p=>picks[p.k]=0);
+  quiz.forEach(d=>{(d.quiz.answers||[]).forEach((a,i)=>{if(ans[i]&&a!=null&&ans[i][a]!=null)ans[i][a]++});(d.quiz.picks||[]).forEach(k=>picks[k]=(picks[k]||0)+1)});
+  const pp={},pnew={},st={},wh={},rl={};PRODUCTS.forEach(p=>{pp[p.k]=0;pnew[p.k]=0});STEPS.forEach(s=>st[s]=0);WHENS.forEach(w=>wh[w]=0);
+  let items=0,newPeople=0;
+  plan.forEach(d=>{const used=new Set(d.vote?d.vote.products:[]);let nw=false;
+    (d.plan.items||[]).forEach(it=>{items++;pp[it.product]=(pp[it.product]||0)+1;if(!used.has(it.product)){pnew[it.product]=(pnew[it.product]||0)+1;nw=true}
+      if(it.step)st[it.step]=(st[it.step]||0)+1;if(it.when)wh[it.when]=(wh[it.when]||0)+1;if(it.role)rl[it.role]=(rl[it.role]||0)+1});
+    if(nw)newPeople++});
+  return {D,n:D.length,learn:learn.length,lAns,lOk,lScore,vote:vote.length,quiz:quiz.length,plan:plan.length,all3,inv,aw,invSum,onlyTh,ans,picks,pp,pnew,st,wh,rl,items,newPeople};
+}
+
+const bar=(v,max,o)=>`<div class="bar"><i class="${o?'o':''}" style="width:${max?Math.round(v*100/max):0}%"></i></div>`;
+function countTable(obj,total,label,o){
+  const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+  return `<table><thead><tr><th>${label}</th><th class="n">คน</th><th class="n">%</th><th style="width:38%"></th></tr></thead><tbody>
+  ${e.map(([k,v])=>`<tr><td>${esc(P[k]?P[k].name:k)}</td><td class="n">${v}</td><td class="n">${pct(v,total)}%</td><td>${bar(v,total,o)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function render(){
+  const s=stats();
+  const kpi=(l,v,sub,d)=>`<div class="kpi ${d?'d':''}"><small>${l}</small><b>${v}</b>${sub?`<i>${sub}</i>`:''}</div>`;
+  const pRows=PRODUCTS.map(p=>({p,i:s.inv[p.k],a:s.aw[p.k]})).sort((x,y)=>y.i-x.i);
+  app.innerHTML=`
+  ${LIVE?'':'<p class="mode"><b>โหมดตัวอย่าง</b> · ยังไม่ได้ตั้งค่า Supabase ใน config.js ตัวเลขด้านล่างเป็นข้อมูลสมมติ 240 คน รวมกับการเล่นจากเครื่องนี้ พอตั้งค่าแล้วหน้านี้จะดึงข้อมูลจริงของทุกเครื่องในงาน</p>'}
+  <div class="kpis">
+    ${kpi('ผู้เล่นทั้งหมด',s.n,'เครื่องที่ส่งคำตอบอย่างน้อย 1 Step',true)}
+    ${kpi('Step 1 · Vote',s.vote,pct(s.vote,s.n)+'% ของผู้เล่น')}
+    ${kpi('Step 2 · Do & Don\'t',s.learn,pct(s.learn,s.n)+'% ของผู้เล่น')}
+    ${kpi('Step 3 · Plan',s.plan,pct(s.plan,s.n)+'% ของผู้เล่น')}
+    ${kpi('เล่นครบ 3 Steps',s.all3,pct(s.all3,s.n)+'% ของผู้เล่น')}
+  </div>
+
+  <h2><span class="k">STEP 1</span>WHY PORTFOLIO MATTERS? · ลงทุนอะไรอยู่บ้าง</h2>
+  <p class="sub">ตอบ ${s.vote} คน · ลงทุนเฉลี่ย ${s.vote?(s.invSum/s.vote).toFixed(1):0} Products ต่อคน · ลงทุนหุ้นไทยอย่างเดียว ${s.onlyTh} คน (${pct(s.onlyTh,s.vote)}%)</p>
+  <div class="card" style="margin-top:12px"><div class="lg"><span>ลงทุนอยู่</span><span class="o">เคยได้ยิน แต่ยังไม่ลงทุน</span></div>
+  <table><thead><tr><th>Product</th><th class="n">ลงทุนอยู่</th><th class="n">%</th><th class="n">เคยได้ยิน</th><th class="n">%</th><th class="n">ยังไม่รู้จัก</th><th style="width:30%"></th></tr></thead><tbody>
+  ${pRows.map(x=>`<tr><td><b>${esc(x.p.name)}</b></td><td class="n">${x.i}</td><td class="n">${pct(x.i,s.vote)}%</td><td class="n">${x.a}</td><td class="n">${pct(x.a,s.vote)}%</td><td class="n">${pct(s.vote-x.i-x.a,s.vote)}%</td>
+    <td><div class="bar"><i style="width:${pct(x.i,s.vote)}%"></i><i class="o" style="width:${pct(x.a,s.vote)}%"></i></div></td></tr>`).join('')}
+  </tbody></table></div>
+
+  <h2><span class="k">STEP 2</span>HOW TO BUILD WINNING PORTFOLIOS? · เกม Do &amp; Don't</h2>
+  <p class="sub">ตอบ ${s.learn} คน · คะแนนเฉลี่ย ${s.learn?(s.lOk.reduce((a,b)=>a+b,0)/s.learn).toFixed(1):0}/${LEARN.length} · ${s.lScore.map((v,i)=>`ได้ ${i}/${LEARN.length} ${v} คน`).reverse().join(' · ')}</p>
+  ${LEARN.map((q,i)=>{const t=s.lAns[i].reduce((a,b)=>a+b,0),mx=Math.max(1,...s.lAns[i]);return `<div class="card q"><p class="qt"><small>Q${i+1}</small>${esc(q.q)} <span class="pr">· ตอบถูก ${pct(s.lOk[i],s.learn)}%</span></p>
+      <table><tbody>${q.a.map((a,j)=>`<tr><td>${j===q.c?'<b>'+esc(a)+' ✓</b>':esc(a)}</td><td class="n">${s.lAns[i][j]}</td><td class="n">${pct(s.lAns[i][j],t)}%</td><td style="width:34%">${bar(s.lAns[i][j],mx,j===q.c)}</td></tr>`).join('')}</tbody></table></div>`}).join('')}
+
+  <h2><span class="k">STEP 3</span>WHAT TO INVEST? · Quiz สถานการณ์</h2>
+  <p class="sub">ตอบ ${s.quiz} คน · แต่ละคำตอบเชื่อมกับ Product ในวงเล็บ</p>
+  ${QUIZ.map((q,i)=>{const t=s.ans[i].reduce((a,b)=>a+b,0),mx=Math.max(1,...s.ans[i]);return `<div class="card q"><p class="qt"><small>Q${i+1}</small>${esc(q.q)}</p>
+      <table><tbody>${q.a.map((a,j)=>`<tr><td>${esc(a[0])} <span class="pr">(${esc(P[a[1]]?P[a[1]].name:a[1])})</span></td><td class="n">${s.ans[i][j]}</td><td class="n">${pct(s.ans[i][j],t)}%</td><td style="width:34%">${bar(s.ans[i][j],mx)}</td></tr>`).join('')}</tbody></table></div>`}).join('')}
+  <div class="grid">
+    <div class="card" style="grid-column:1/-1"><h3>ผลลัพธ์ที่ได้ (2 Products ที่น่าเรียนรู้เพิ่มเติม)</h3><p class="pr" style="margin-bottom:6px">% = สัดส่วนของคนที่ทำ Quiz ที่ได้ Product นี้เป็นผลลัพธ์</p>
+      ${countTable(Object.fromEntries(Object.entries(s.picks).filter(([k])=>k!=='th')),s.quiz,'Product',true)}</div>
+  </div>
+
+  <h2><span class="k">STEP 3</span>WHAT TO INVEST? · แผนที่อยากรู้จักเพิ่ม</h2>
+  <p class="sub">ทำแผน ${s.plan} คน · เลือกรวม ${s.items} รายการ (เฉลี่ย ${s.plan?(s.items/s.plan).toFixed(1):0} ต่อคน) · เลือก Product ที่ยังไม่ได้ลงทุน ${s.newPeople} คน (${pct(s.newPeople,s.plan)}%)</p>
+  <div class="grid">
+    <div class="card"><h3>Products ที่เลือกใส่แผน</h3><div class="lg"><span>เลือกทั้งหมด</span><span class="o">ในนั้นเป็นตัวที่ยังไม่ได้ลงทุน</span></div>
+      <table><thead><tr><th>Product</th><th class="n">คน</th><th class="n">%</th><th class="n">ใหม่</th><th style="width:34%"></th></tr></thead><tbody>
+      ${PRODUCTS.map(p=>({p,v:s.pp[p.k],n:s.pnew[p.k]})).sort((a,b)=>b.v-a.v).map(x=>`<tr><td>${esc(x.p.name)}</td><td class="n">${x.v}</td><td class="n">${pct(x.v,s.plan)}%</td><td class="n">${x.n}</td>
+        <td><div class="bar"><i style="width:${pct(x.v-x.n,s.plan)}%"></i><i class="o" style="width:${pct(x.n,s.plan)}%"></i></div></td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>ทำความรู้จักแบบไหน</h3>${simple(s.st,s.items)}
+      <h3 style="margin-top:16px">เมื่อไหร่</h3>${simple(s.wh,s.items)}</div>
+  </div>
+
+  <h2><span class="k">EXPORT</span>ดาวน์โหลดข้อมูล</h2>
+  <p class="sub">ไฟล์ CSV เปิดใน Excel ได้ ภาษาไทยไม่เพี้ยน ไม่มีข้อมูลส่วนบุคคล มีแค่รหัสเครื่องสุ่ม คำตอบ และเวลา</p>
+  <div class="ex"><button class="pri" id="csvSum">สรุปสถิติ (CSV)</button><button id="csvRaw">ข้อมูลรายการเล่นทั้งหมด (CSV)</button></div>
+  <p class="note">หน้านี้สำหรับทีมงานเท่านั้น อย่าแชร์ลิงก์ให้ผู้เล่น · % ในแต่ละ Step คิดจากจำนวนคนที่ตอบ Step นั้น · ผู้เล่นที่เล่นซ้ำบนเครื่องเดิมจะนับเป็นคนเดียว (ใช้คำตอบล่าสุด)</p>`;
+  document.getElementById('csvSum').onclick=()=>dl('power-up-compass-summary.csv',summaryCsv(s));
+  document.getElementById('csvRaw').onclick=()=>dl('power-up-compass-plays.csv',rawCsv());
+}
+function simple(obj,total){const mx=Math.max(1,...Object.values(obj));
+  return `<table><tbody>${Object.entries(obj).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v}</td><td class="n">${pct(v,total)}%</td><td style="width:34%">${bar(v,mx,true)}</td></tr>`).join('')}</tbody></table>`}
+
+const cell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=a=>'﻿'+a.map(r=>r.map(cell).join(',')).join('\r\n');
+function dl(name,text){const b=new Blob([text],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function summaryCsv(s){
+  const r=[['หมวด','รายการ','ตัวเลือก','จำนวน','%']];
+  r.push(['ภาพรวม','ผู้เล่นทั้งหมด','',s.n,''],['ภาพรวม','Step 1 Vote','',s.vote,pct(s.vote,s.n)],['ภาพรวม','Step 2 Do & Don\'t','',s.learn,pct(s.learn,s.n)],['ภาพรวม','Step 3 หาทิศทาง','',s.quiz,pct(s.quiz,s.n)],['ภาพรวม','Step 3 Plan','',s.plan,pct(s.plan,s.n)],['ภาพรวม','เล่นครบ 3 Steps','',s.all3,pct(s.all3,s.n)]);
+  PRODUCTS.forEach(p=>{r.push(['Step 1',p.name,'ลงทุนอยู่',s.inv[p.k],pct(s.inv[p.k],s.vote)],['Step 1',p.name,'เคยได้ยิน',s.aw[p.k],pct(s.aw[p.k],s.vote)])});
+  LEARN.forEach((q,i)=>{const t=s.lAns[i].reduce((a,b)=>a+b,0);q.a.forEach((a,j)=>r.push(['Step 2 Q'+(i+1),q.q,a+(j===q.c?' (ถูก)':''),s.lAns[i][j],pct(s.lAns[i][j],t)]))});
+  QUIZ.forEach((q,i)=>{const t=s.ans[i].reduce((a,b)=>a+b,0);q.a.forEach((a,j)=>r.push(['Step 3 Q'+(i+1),q.q,a[0]+' ('+(P[a[1]]?P[a[1]].name:a[1])+')',s.ans[i][j],pct(s.ans[i][j],t)]))});
+  PRODUCTS.filter(p=>p.k!=='th').forEach(p=>r.push(['Step 3 ผลลัพธ์',p.name,'',s.picks[p.k]||0,pct(s.picks[p.k]||0,s.quiz)]));
+  PRODUCTS.forEach(p=>r.push(['Step 3 Products',p.name,'ยังไม่ได้ลงทุน '+s.pnew[p.k],s.pp[p.k],pct(s.pp[p.k],s.plan)]));
+  Object.entries(s.st).forEach(([k,v])=>r.push(['Step 3 แบบไหน',k,'',v,pct(v,s.items)]));
+  Object.entries(s.wh).forEach(([k,v])=>r.push(['Step 3 เมื่อไหร่',k,'',v,pct(v,s.items)]));
+  return csv(r);
+}
+function rawCsv(){
+  const nm=k=>P[k]?P[k].name:k;
+  const r=[['เวลา','รหัสเครื่อง (สุ่ม)','Step','ลงทุนอยู่','เคยได้ยิน','คำตอบ','ผลลัพธ์ Quiz','แผน (Product / แบบไหน / เมื่อไหร่)']];
+  rows.forEach(x=>{const p=x.payload||{},dv=String(x.device_id).slice(0,8);
+    if(x.stage==='vote')r.push([fmtT(x.updated_at),dv,'1 Vote',(p.products||[]).map(nm).join(' | '),(p.aware||[]).map(nm).join(' | '),'','','']);
+    if(x.stage==='learn')r.push([fmtT(x.updated_at),dv,'2 Do & Don\'t','','',(p.answers||[]).map((a,i)=>'Q'+(i+1)+':'+(LEARN[i]?LEARN[i].a[a]:a)+((p.correct||[])[i]?' ถูก':' ผิด')).join(' | '),'','']);
+    if(x.stage==='quiz')r.push([fmtT(x.updated_at),dv,'3 หาทิศทาง','','',(p.answers||[]).map((a,i)=>'Q'+(i+1)+':'+(QUIZ[i]&&QUIZ[i].a[a]?nm(QUIZ[i].a[a][1]):'-')).join(' | '),(p.picks||[]).map(nm).join(' | '),'']);
+    if(x.stage==='plan')r.push([fmtT(x.updated_at),dv,'3 Plan','','','','',(p.items||[]).map(it=>[nm(it.product),it.step||'',it.when||''].join(' / ')).join(' | ')]);
+  });
+  return csv(r);
+}
+
+document.getElementById('ref').onclick=load;
+function arm(){clearInterval(timer);if(document.getElementById('auto').checked)timer=setInterval(()=>{if(key||!LIVE)load()},30000)}
+document.getElementById('auto').onchange=arm;
+if(LIVE&&!key)loginView();else load();
+arm();
+</script>
+</body>
+</html>
