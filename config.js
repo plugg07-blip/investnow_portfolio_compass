@@ -7,8 +7,8 @@
 */
 window.COMPASS_CONFIG = {
   // 1) จาก Supabase › Project Settings › API
-  SUPABASE_URL: '',          // เช่น https://abcdxyz.supabase.co
-  SUPABASE_ANON_KEY: '',     // คีย์ชื่อ anon public
+  SUPABASE_URL: 'https://ofbgkfgjuktvuskjvpnx.supabase.co',          // เช่น https://abcdxyz.supabase.co
+  SUPABASE_ANON_KEY: 'sb_publishable_nApLEietupp7PTR9Tqr0vg_dBYcRQfO',     // คีย์ชื่อ anon public
 
   // 2) ลิงก์ Microsoft Forms แบบเติมคำตอบไว้ล่วงหน้า
   //    ในฟอร์มให้พิมพ์คำว่า __STAGE__ __DEVICE__ __DATA__ เป็นคำตอบตัวอย่าง
@@ -17,7 +17,7 @@ window.COMPASS_CONFIG = {
   FORMS_PREFILL_URL: '',
 
   // 3) ลิงก์ของแอปบน GitHub Pages ใช้ทำ QR บนจอเวที
-  PUBLIC_URL: '',            // เช่น https://set-investors.github.io/compass/
+  PUBLIC_URL: 'https://plugg07-blip.github.io/investnow_portfolio_compass/',            // เช่น https://set-investors.github.io/compass/
 
   // ความถี่ในการดึงผลรวม (มิลลิวินาที)
   POLL_MS_PHONE: 15000,
